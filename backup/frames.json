@@ -29,6 +29,35 @@
   },
   {
     "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 53,
+    "color_g": 53,
+    "color_r": 53,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "00d5aa93-947a-4b17-b8d8-f53c8978dff9",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtwsd-xbc5m6vf.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtwsd-xbc5m6vf.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtwsd-xbc5m6vf-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtwsd-xbc5m6vf-t.jpg",
+    "width": 1920,
+    "year": "2024"
+  },
+  {
+    "actors": [
       "Elijah Wood",
       "Ian McKellen",
       "Viggo Mortensen",
@@ -118,6 +147,35 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mtev2s9t-74mzfk5g-t.jpg",
     "width": 1280,
     "year": "2005"
+  },
+  {
+    "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 15,
+    "color_g": 63,
+    "color_r": 145,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "02258db8-0f5c-4b63-950e-c7a85cc82151",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxu0pf-l8sqkgkc.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxu0pf-l8sqkgkc.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxu0pf-l8sqkgkc-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxu0pf-l8sqkgkc-t.jpg",
+    "width": 1920,
+    "year": "2024"
   },
   {
     "actors": [
@@ -542,6 +600,36 @@
   },
   {
     "actors": [
+      "Leonardo DiCaprio",
+      "Sean Penn",
+      "Chase Infiniti",
+      "Benicio del Toro"
+    ],
+    "added_at": "2026-11-18T20:23:55.175192+00:00",
+    "color_b": 94,
+    "color_g": 135,
+    "color_r": 157,
+    "director": "Paul Thomas Anderson",
+    "genre": [
+      "Thriller",
+      "Crime",
+      "Comedy"
+    ],
+    "height": 1080,
+    "id": "0acc7774-e3e1-4f7a-8134-30d21708c995",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkk1bm-37uix2dx.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkk1bm-37uix2dx.jpg",
+    "movie_title": "One Battle After Another",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkk1bm-37uix2dx-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkk1bm-37uix2dx-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Ryan Gosling",
       "Carey Mulligan",
       "Bryan Cranston",
@@ -844,6 +932,35 @@
   },
   {
     "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 95,
+    "color_g": 116,
+    "color_r": 133,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "121ff7a6-8375-4bc9-85a8-f63b846d7030",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtst0-rukaab7d.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtst0-rukaab7d.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtst0-rukaab7d-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtst0-rukaab7d-t.jpg",
+    "width": 1920,
+    "year": "2024"
+  },
+  {
+    "actors": [
       "Ryan Gosling",
       "Sandra Hüller",
       "James Ortiz",
@@ -874,6 +991,35 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mt2bgl53-jbz6hs0b-t.jpg",
     "width": 1600,
     "year": "2026"
+  },
+  {
+    "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 51,
+    "color_g": 51,
+    "color_r": 52,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "12c473c1-7002-4c6d-8e75-c054b0174fc4",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtx2l-p65o78mc.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtx2l-p65o78mc.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtx2l-p65o78mc-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtx2l-p65o78mc-t.jpg",
+    "width": 1920,
+    "year": "2024"
   },
   {
     "actors": [
@@ -1691,6 +1837,35 @@
   },
   {
     "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 16,
+    "color_g": 50,
+    "color_r": 125,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "1f63d3fa-5075-498d-aa1e-38944a40aef3",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxu1ti-w94xtn72.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxu1ti-w94xtn72.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxu1ti-w94xtn72-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxu1ti-w94xtn72-t.jpg",
+    "width": 1920,
+    "year": "2024"
+  },
+  {
+    "actors": [
       "Jake Gyllenhaal",
       "Michael Peña",
       "Natalie Martinez",
@@ -1748,6 +1923,35 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mv2gqbtb-v9chafor-t.jpg",
     "width": 1280,
     "year": "2001"
+  },
+  {
+    "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 91,
+    "color_g": 109,
+    "color_r": 123,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "2032bf8b-0d41-4096-87c9-5a9a0ba1d343",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxty8h-hgsdqryf.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxty8h-hgsdqryf.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxty8h-hgsdqryf-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxty8h-hgsdqryf-t.jpg",
+    "width": 1920,
+    "year": "2024"
   },
   {
     "actors": [
@@ -3346,6 +3550,35 @@
   },
   {
     "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 52,
+    "color_g": 69,
+    "color_r": 89,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "42cecaf0-a6ab-4c7d-9407-551403128d64",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxu0lo-889iiwec.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxu0lo-889iiwec.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxu0lo-889iiwec-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxu0lo-889iiwec-t.jpg",
+    "width": 1920,
+    "year": "2024"
+  },
+  {
+    "actors": [
       "Tim Robbins",
       "Morgan Freeman",
       "Bob Gunton",
@@ -3866,6 +4099,65 @@
   },
   {
     "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 77,
+    "color_g": 76,
+    "color_r": 77,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "4c47cef9-c5dd-469c-87b8-90da96ce0d0b",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtwoq-c0t9vlg2.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtwoq-c0t9vlg2.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtwoq-c0t9vlg2-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtwoq-c0t9vlg2-t.jpg",
+    "width": 1920,
+    "year": "2024"
+  },
+  {
+    "actors": [
+      "Leonardo DiCaprio",
+      "Sean Penn",
+      "Chase Infiniti",
+      "Benicio del Toro"
+    ],
+    "added_at": "2026-11-18T20:23:55.175192+00:00",
+    "color_b": 112,
+    "color_g": 134,
+    "color_r": 140,
+    "director": "Paul Thomas Anderson",
+    "genre": [
+      "Thriller",
+      "Crime",
+      "Comedy"
+    ],
+    "height": 1080,
+    "id": "4cc93095-6afb-4a6f-a344-9754eadd3ff3",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjvmc-i1wskw7d.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjvmc-i1wskw7d.jpg",
+    "movie_title": "One Battle After Another",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjvmc-i1wskw7d-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjvmc-i1wskw7d-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Leonardo DiCaprio",
       "Tom Hardy",
       "Domhnall Gleeson",
@@ -3896,6 +4188,35 @@
   },
   {
     "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 8,
+    "color_g": 35,
+    "color_r": 119,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "4e8965f5-d4fb-40c2-82ee-2cdc4f9ebf39",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxu1t3-a8x136vm.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxu1t3-a8x136vm.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxu1t3-a8x136vm-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxu1t3-a8x136vm-t.jpg",
+    "width": 1920,
+    "year": "2024"
+  },
+  {
+    "actors": [
       "Elijah Wood",
       "Ian McKellen",
       "Viggo Mortensen",
@@ -3923,6 +4244,35 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mv2gq7by-1clkjxxu-t.jpg",
     "width": 1280,
     "year": "2001"
+  },
+  {
+    "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 14,
+    "color_g": 18,
+    "color_r": 23,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "50431b61-f813-4de3-9795-1bb201ff2784",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtsep-6laxier2.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtsep-6laxier2.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtsep-6laxier2-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtsep-6laxier2-t.jpg",
+    "width": 1920,
+    "year": "2024"
   },
   {
     "actors": [
@@ -3986,6 +4336,35 @@
   },
   {
     "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 10,
+    "color_g": 12,
+    "color_r": 14,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "52a3e008-f934-478e-b93c-73a1f922d0c8",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxttte-yq1yb3bz.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxttte-yq1yb3bz.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxttte-yq1yb3bz-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxttte-yq1yb3bz-t.jpg",
+    "width": 1920,
+    "year": "2024"
+  },
+  {
+    "actors": [
       "Ryan Gosling",
       "Sandra Hüller",
       "James Ortiz",
@@ -4016,6 +4395,35 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mt2bgllb-g1908bbm-t.jpg",
     "width": 1600,
     "year": "2026"
+  },
+  {
+    "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 81,
+    "color_g": 99,
+    "color_r": 113,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "5309d6ed-3a27-4a87-a54b-a84eb89d80af",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtzc8-ah8ojumg.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtzc8-ah8ojumg.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtzc8-ah8ojumg-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtzc8-ah8ojumg-t.jpg",
+    "width": 1920,
+    "year": "2024"
   },
   {
     "actors": [
@@ -4234,6 +4642,36 @@
   },
   {
     "actors": [
+      "Leonardo DiCaprio",
+      "Sean Penn",
+      "Chase Infiniti",
+      "Benicio del Toro"
+    ],
+    "added_at": "2026-11-18T20:23:55.175192+00:00",
+    "color_b": 37,
+    "color_g": 52,
+    "color_r": 41,
+    "director": "Paul Thomas Anderson",
+    "genre": [
+      "Thriller",
+      "Crime",
+      "Comedy"
+    ],
+    "height": 1080,
+    "id": "585c075d-1a7d-45a5-bbd7-793026a14aae",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkk0ib-r95jue5n.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkk0ib-r95jue5n.jpg",
+    "movie_title": "One Battle After Another",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkk0ib-r95jue5n-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkk0ib-r95jue5n-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Jake Gyllenhaal",
       "Michael Peña",
       "Natalie Martinez",
@@ -4380,6 +4818,36 @@
   },
   {
     "actors": [
+      "Leonardo DiCaprio",
+      "Sean Penn",
+      "Chase Infiniti",
+      "Benicio del Toro"
+    ],
+    "added_at": "2026-11-18T20:23:55.175192+00:00",
+    "color_b": 63,
+    "color_g": 86,
+    "color_r": 88,
+    "director": "Paul Thomas Anderson",
+    "genre": [
+      "Thriller",
+      "Crime",
+      "Comedy"
+    ],
+    "height": 1080,
+    "id": "5cd7f4ab-a6a2-4196-bcc5-1bea1e8c5ae1",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjxlx-ut06j4cf.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjxlx-ut06j4cf.jpg",
+    "movie_title": "One Battle After Another",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjxlx-ut06j4cf-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjxlx-ut06j4cf-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Daniel Day-Lewis",
       "Paul Dano",
       "Kevin J. O'Connor",
@@ -4467,6 +4935,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mtev2t2i-awbsgxri-t.jpg",
     "width": 1280,
     "year": "2005"
+  },
+  {
+    "actors": [
+      "Leonardo DiCaprio",
+      "Sean Penn",
+      "Chase Infiniti",
+      "Benicio del Toro"
+    ],
+    "added_at": "2026-11-18T20:23:55.175192+00:00",
+    "color_b": 85,
+    "color_g": 117,
+    "color_r": 120,
+    "director": "Paul Thomas Anderson",
+    "genre": [
+      "Thriller",
+      "Crime",
+      "Comedy"
+    ],
+    "height": 1080,
+    "id": "60fc15c2-2811-42dc-bcfe-17e9a8437fc1",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkk1sg-dv3vi7zx.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkk1sg-dv3vi7zx.jpg",
+    "movie_title": "One Battle After Another",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkk1sg-dv3vi7zx-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkk1sg-dv3vi7zx-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -4648,6 +5146,35 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mv2jfkwl-pkx1c803-t.jpg",
     "width": 1920,
     "year": "2012"
+  },
+  {
+    "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 9,
+    "color_g": 70,
+    "color_r": 169,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 802,
+    "id": "659145a5-cfdc-41f4-aab6-18f4a7d1c38a",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtqzf-xi6i5tx4.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtqzf-xi6i5tx4.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtqzf-xi6i5tx4-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtqzf-xi6i5tx4-t.jpg",
+    "width": 1920,
+    "year": "2024"
   },
   {
     "actors": [
@@ -5041,6 +5568,35 @@
   },
   {
     "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 78,
+    "color_g": 83,
+    "color_r": 87,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "6d95eb87-6616-48db-8912-f9e49c3d0926",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtvi7-bhu72t9y.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtvi7-bhu72t9y.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtvi7-bhu72t9y-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtvi7-bhu72t9y-t.jpg",
+    "width": 1920,
+    "year": "2024"
+  },
+  {
+    "actors": [
       "Daniel Day-Lewis",
       "Paul Dano",
       "Kevin J. O'Connor",
@@ -5243,6 +5799,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mtc8gu0y-k1eviy96-t.jpg",
     "width": 1600,
     "year": "1999"
+  },
+  {
+    "actors": [
+      "Leonardo DiCaprio",
+      "Sean Penn",
+      "Chase Infiniti",
+      "Benicio del Toro"
+    ],
+    "added_at": "2026-11-18T20:23:55.175192+00:00",
+    "color_b": 107,
+    "color_g": 113,
+    "color_r": 102,
+    "director": "Paul Thomas Anderson",
+    "genre": [
+      "Thriller",
+      "Crime",
+      "Comedy"
+    ],
+    "height": 1080,
+    "id": "723cfbd6-5aa4-49ad-b42c-91d1c87753cd",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjsw8-p09z6o2m.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjsw8-p09z6o2m.jpg",
+    "movie_title": "One Battle After Another",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjsw8-p09z6o2m-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjsw8-p09z6o2m-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -5612,6 +6198,36 @@
   {
     "actors": [
       "Leonardo DiCaprio",
+      "Sean Penn",
+      "Chase Infiniti",
+      "Benicio del Toro"
+    ],
+    "added_at": "2026-11-18T20:23:55.175192+00:00",
+    "color_b": 44,
+    "color_g": 30,
+    "color_r": 23,
+    "director": "Paul Thomas Anderson",
+    "genre": [
+      "Thriller",
+      "Crime",
+      "Comedy"
+    ],
+    "height": 1080,
+    "id": "76f57438-0072-4520-8222-12c0583c15c3",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkk32w-aqelfzk3.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkk32w-aqelfzk3.jpg",
+    "movie_title": "One Battle After Another",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkk32w-aqelfzk3-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkk32w-aqelfzk3-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
+      "Leonardo DiCaprio",
       "Joseph Gordon-Levitt",
       "Ken Watanabe",
       "Tom Hardy"
@@ -5821,6 +6437,35 @@
   },
   {
     "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 54,
+    "color_g": 63,
+    "color_r": 72,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "7cd16288-c6c8-4f4d-8bf7-dbc90e1541fd",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtvn7-v19jffc4.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtvn7-v19jffc4.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtvn7-v19jffc4-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtvn7-v19jffc4-t.jpg",
+    "width": 1920,
+    "year": "2024"
+  },
+  {
+    "actors": [
       "Jean Reno",
       "Natalie Portman",
       "Gary Oldman",
@@ -5908,6 +6553,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mv2gqdap-8a3hkwyy-t.jpg",
     "width": 1280,
     "year": "2001"
+  },
+  {
+    "actors": [
+      "Leonardo DiCaprio",
+      "Sean Penn",
+      "Chase Infiniti",
+      "Benicio del Toro"
+    ],
+    "added_at": "2026-11-18T20:23:55.175192+00:00",
+    "color_b": 66,
+    "color_g": 88,
+    "color_r": 94,
+    "director": "Paul Thomas Anderson",
+    "genre": [
+      "Thriller",
+      "Crime",
+      "Comedy"
+    ],
+    "height": 1080,
+    "id": "7e2e3519-bfdd-4baf-b29f-c9f83c35172b",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjxhh-9fct3dju.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjxhh-9fct3dju.jpg",
+    "movie_title": "One Battle After Another",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjxhh-9fct3dju-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjxhh-9fct3dju-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -6997,6 +7672,94 @@
   },
   {
     "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 40,
+    "color_g": 95,
+    "color_r": 156,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 802,
+    "id": "937dfdad-de53-4370-9a31-257bc7ac0d21",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtoyp-6thegtpt.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtoyp-6thegtpt.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtoyp-6thegtpt-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtoyp-6thegtpt-t.jpg",
+    "width": 1920,
+    "year": "2024"
+  },
+  {
+    "actors": [
+      "Leonardo DiCaprio",
+      "Sean Penn",
+      "Chase Infiniti",
+      "Benicio del Toro"
+    ],
+    "added_at": "2026-11-18T20:23:55.175192+00:00",
+    "color_b": 128,
+    "color_g": 147,
+    "color_r": 140,
+    "director": "Paul Thomas Anderson",
+    "genre": [
+      "Thriller",
+      "Crime",
+      "Comedy"
+    ],
+    "height": 1080,
+    "id": "943abc7b-4eaa-49d8-b7aa-688fa209a4f5",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjsw7-fvdubdzc.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjsw7-fvdubdzc.jpg",
+    "movie_title": "One Battle After Another",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjsw7-fvdubdzc-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjsw7-fvdubdzc-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 102,
+    "color_g": 103,
+    "color_r": 106,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "94904089-e5cc-42b9-bf67-45f4aefc35fd",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxty5q-wrcmxoln.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxty5q-wrcmxoln.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxty5q-wrcmxoln-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxty5q-wrcmxoln-t.jpg",
+    "width": 1920,
+    "year": "2024"
+  },
+  {
+    "actors": [
       "Tim Robbins",
       "Morgan Freeman",
       "Bob Gunton",
@@ -7085,6 +7848,35 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mt2bglx6-nv5wuf3p-t.jpg",
     "width": 1600,
     "year": "2026"
+  },
+  {
+    "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 27,
+    "color_g": 27,
+    "color_r": 27,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "9841ef9a-de9e-4bee-8b6e-05bf66eeb814",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxty3z-c6ppphbd.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxty3z-c6ppphbd.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxty3z-c6ppphbd-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxty3z-c6ppphbd-t.jpg",
+    "width": 1920,
+    "year": "2024"
   },
   {
     "actors": [
@@ -7238,6 +8030,35 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mt2x6lto-2dommwab-t.jpg",
     "width": 1024,
     "year": "2009"
+  },
+  {
+    "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 27,
+    "color_g": 38,
+    "color_r": 59,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "9ae2a2fe-68b6-47cd-817a-d1baa1d05304",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtr2h-feom4dgb.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtr2h-feom4dgb.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtr2h-feom4dgb-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtr2h-feom4dgb-t.jpg",
+    "width": 1920,
+    "year": "2024"
   },
   {
     "actors": [
@@ -7573,6 +8394,35 @@
   },
   {
     "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 24,
+    "color_g": 26,
+    "color_r": 28,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 802,
+    "id": "a33fae3d-d060-491f-8e13-714ee828c9f9",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtoyn-n8eaw67l.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtoyn-n8eaw67l.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtoyn-n8eaw67l-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtoyn-n8eaw67l-t.jpg",
+    "width": 1920,
+    "year": "2024"
+  },
+  {
+    "actors": [
       "Orlando Bloom",
       "Eva Green",
       "Jeremy Irons",
@@ -7602,6 +8452,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mtev2szf-6ai7ycup-t.jpg",
     "width": 1280,
     "year": "2005"
+  },
+  {
+    "actors": [
+      "Leonardo DiCaprio",
+      "Sean Penn",
+      "Chase Infiniti",
+      "Benicio del Toro"
+    ],
+    "added_at": "2026-11-18T20:23:55.175192+00:00",
+    "color_b": 41,
+    "color_g": 63,
+    "color_r": 67,
+    "director": "Paul Thomas Anderson",
+    "genre": [
+      "Thriller",
+      "Crime",
+      "Comedy"
+    ],
+    "height": 1080,
+    "id": "a403c565-1e51-4aa7-8b81-0e41363241cf",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjy08-tzfs6dxg.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjy08-tzfs6dxg.jpg",
+    "movie_title": "One Battle After Another",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjy08-tzfs6dxg-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjy08-tzfs6dxg-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -7700,6 +8580,36 @@
   },
   {
     "actors": [
+      "Leonardo DiCaprio",
+      "Sean Penn",
+      "Chase Infiniti",
+      "Benicio del Toro"
+    ],
+    "added_at": "2026-11-18T20:23:55.175192+00:00",
+    "color_b": 71,
+    "color_g": 82,
+    "color_r": 84,
+    "director": "Paul Thomas Anderson",
+    "genre": [
+      "Thriller",
+      "Crime",
+      "Comedy"
+    ],
+    "height": 1080,
+    "id": "a576dc29-f01d-472e-9822-a0c3385eb820",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjvxz-tnurxnln.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjvxz-tnurxnln.jpg",
+    "movie_title": "One Battle After Another",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjvxz-tnurxnln-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjvxz-tnurxnln-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Aaron Taylor-Johnson",
       "Alfie Williams",
       "Ralph Fiennes",
@@ -7727,6 +8637,35 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/muczi53d-9x7qs8ar-t.jpg",
     "width": 1514,
     "year": "2025"
+  },
+  {
+    "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 55,
+    "color_g": 70,
+    "color_r": 85,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "a7f9e3b0-1537-4aba-9dd7-d3087f553554",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtsn9-muka3o6d.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtsn9-muka3o6d.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtsn9-muka3o6d-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtsn9-muka3o6d-t.jpg",
+    "width": 1920,
+    "year": "2024"
   },
   {
     "actors": [
@@ -8576,6 +9515,36 @@
   },
   {
     "actors": [
+      "Leonardo DiCaprio",
+      "Sean Penn",
+      "Chase Infiniti",
+      "Benicio del Toro"
+    ],
+    "added_at": "2026-11-18T20:23:55.175192+00:00",
+    "color_b": 73,
+    "color_g": 85,
+    "color_r": 79,
+    "director": "Paul Thomas Anderson",
+    "genre": [
+      "Thriller",
+      "Crime",
+      "Comedy"
+    ],
+    "height": 1080,
+    "id": "b5a85caf-f25d-4c9c-adf9-a30c42e4e19a",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkk0jm-ax4o2ql4.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkk0jm-ax4o2ql4.jpg",
+    "movie_title": "One Battle After Another",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkk0jm-ax4o2ql4-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkk0jm-ax4o2ql4-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Ryan Gosling",
       "Sandra Hüller",
       "James Ortiz",
@@ -8606,6 +9575,64 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mt2bgkg2-yef6tz78-t.jpg",
     "width": 1600,
     "year": "2026"
+  },
+  {
+    "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 75,
+    "color_g": 88,
+    "color_r": 103,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "b636ed4d-bb46-4f39-8d0d-95cbff458886",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxu0nw-7tqdrsfv.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxu0nw-7tqdrsfv.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxu0nw-7tqdrsfv-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxu0nw-7tqdrsfv-t.jpg",
+    "width": 1920,
+    "year": "2024"
+  },
+  {
+    "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 76,
+    "color_g": 93,
+    "color_r": 107,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "b64cf782-266e-4767-a14b-cc7dd6526cfc",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtre8-8fbowxio.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtre8-8fbowxio.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtre8-8fbowxio-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtre8-8fbowxio-t.jpg",
+    "width": 1920,
+    "year": "2024"
   },
   {
     "actors": [
@@ -8852,6 +9879,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mtev2q3a-08qblwyk-t.jpg",
     "width": 1280,
     "year": "2005"
+  },
+  {
+    "actors": [
+      "Leonardo DiCaprio",
+      "Sean Penn",
+      "Chase Infiniti",
+      "Benicio del Toro"
+    ],
+    "added_at": "2026-11-18T20:23:55.175192+00:00",
+    "color_b": 81,
+    "color_g": 107,
+    "color_r": 119,
+    "director": "Paul Thomas Anderson",
+    "genre": [
+      "Thriller",
+      "Crime",
+      "Comedy"
+    ],
+    "height": 1080,
+    "id": "bc5805d7-497c-4c18-ac52-90931ad70b5b",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjsw8-kudji76x.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjsw8-kudji76x.jpg",
+    "movie_title": "One Battle After Another",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjsw8-kudji76x-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjsw8-kudji76x-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -9304,6 +10361,35 @@
   },
   {
     "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 74,
+    "color_g": 84,
+    "color_r": 94,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "c65ac699-696a-4b36-9dee-451cfb7703ac",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtzh6-zngp2k4m.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtzh6-zngp2k4m.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtzh6-zngp2k4m-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtzh6-zngp2k4m-t.jpg",
+    "width": 1920,
+    "year": "2024"
+  },
+  {
+    "actors": [
       "Malin Akerman",
       "Patrick Wilson",
       "Billy Crudup",
@@ -9539,6 +10625,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mv2gq6vj-6aw2j2y9-t.jpg",
     "width": 1280,
     "year": "2001"
+  },
+  {
+    "actors": [
+      "Leonardo DiCaprio",
+      "Sean Penn",
+      "Chase Infiniti",
+      "Benicio del Toro"
+    ],
+    "added_at": "2026-11-18T20:23:55.175192+00:00",
+    "color_b": 21,
+    "color_g": 31,
+    "color_r": 36,
+    "director": "Paul Thomas Anderson",
+    "genre": [
+      "Thriller",
+      "Crime",
+      "Comedy"
+    ],
+    "height": 1080,
+    "id": "c9ea5900-3036-474d-8bd7-7e255c639e6e",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjzgf-2ni12h42.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjzgf-2ni12h42.jpg",
+    "movie_title": "One Battle After Another",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjzgf-2ni12h42-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjzgf-2ni12h42-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -9809,6 +10925,35 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/muczi2pk-shn09cas-t.jpg",
     "width": 1516,
     "year": "2025"
+  },
+  {
+    "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 29,
+    "color_g": 41,
+    "color_r": 58,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "cda6ae96-5421-45ef-af1c-c812eb0506c5",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtzdu-ockipyqb.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtzdu-ockipyqb.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtzdu-ockipyqb-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtzdu-ockipyqb-t.jpg",
+    "width": 1920,
+    "year": "2024"
   },
   {
     "actors": [
@@ -10260,6 +11405,35 @@
   },
   {
     "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 44,
+    "color_g": 50,
+    "color_r": 60,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "d668d6d2-ceea-4ce0-8d09-03b7081a12c1",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtuzt-lvr4uz6r.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtuzt-lvr4uz6r.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtuzt-lvr4uz6r-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtuzt-lvr4uz6r-t.jpg",
+    "width": 1920,
+    "year": "2024"
+  },
+  {
+    "actors": [
       "Orlando Bloom",
       "Eva Green",
       "Jeremy Irons",
@@ -10503,6 +11677,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mv3qib0t-qkszaaer-t.jpg",
     "width": 1920,
     "year": "2010"
+  },
+  {
+    "actors": [
+      "Leonardo DiCaprio",
+      "Sean Penn",
+      "Chase Infiniti",
+      "Benicio del Toro"
+    ],
+    "added_at": "2026-11-18T20:23:55.175192+00:00",
+    "color_b": 78,
+    "color_g": 104,
+    "color_r": 101,
+    "director": "Paul Thomas Anderson",
+    "genre": [
+      "Thriller",
+      "Crime",
+      "Comedy"
+    ],
+    "height": 1080,
+    "id": "de684cdc-3e2a-4a46-97b8-ff4ab8c26533",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjyrj-at89jopn.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjyrj-at89jopn.jpg",
+    "movie_title": "One Battle After Another",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjyrj-at89jopn-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjyrj-at89jopn-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -10922,6 +12126,35 @@
   },
   {
     "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 25,
+    "color_g": 35,
+    "color_r": 51,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "e414c7f5-0c36-472c-b748-742f607cc98d",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtueq-20tgw5ah.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtueq-20tgw5ah.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtueq-20tgw5ah-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtueq-20tgw5ah-t.jpg",
+    "width": 1920,
+    "year": "2024"
+  },
+  {
+    "actors": [
       "Tim Robbins",
       "Morgan Freeman",
       "Bob Gunton",
@@ -10978,6 +12211,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mt2ptmtw-lve2pewq-t.jpg",
     "width": 1600,
     "year": "2015"
+  },
+  {
+    "actors": [
+      "Leonardo DiCaprio",
+      "Sean Penn",
+      "Chase Infiniti",
+      "Benicio del Toro"
+    ],
+    "added_at": "2026-11-18T20:23:55.175192+00:00",
+    "color_b": 96,
+    "color_g": 133,
+    "color_r": 133,
+    "director": "Paul Thomas Anderson",
+    "genre": [
+      "Thriller",
+      "Crime",
+      "Comedy"
+    ],
+    "height": 1080,
+    "id": "e5b81e17-0f6a-48b7-a24a-b01a5782a335",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjyy5-d8o162rs.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjyy5-d8o162rs.jpg",
+    "movie_title": "One Battle After Another",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjyy5-d8o162rs-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjyy5-d8o162rs-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -11316,6 +12579,35 @@
   },
   {
     "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 17,
+    "color_g": 17,
+    "color_r": 12,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 802,
+    "id": "ee07bc52-9f73-4ad6-a11b-82df804c5adf",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtoyp-dhrnjc3t.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtoyp-dhrnjc3t.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtoyp-dhrnjc3t-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtoyp-dhrnjc3t-t.jpg",
+    "width": 1920,
+    "year": "2024"
+  },
+  {
+    "actors": [
       "Daniel Day-Lewis",
       "Paul Dano",
       "Kevin J. O'Connor",
@@ -11401,6 +12693,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mua9nkl2-cfxx0j3w-t.jpg",
     "width": 1280,
     "year": "2009"
+  },
+  {
+    "actors": [
+      "Leonardo DiCaprio",
+      "Sean Penn",
+      "Chase Infiniti",
+      "Benicio del Toro"
+    ],
+    "added_at": "2026-11-18T20:23:55.175192+00:00",
+    "color_b": 99,
+    "color_g": 113,
+    "color_r": 116,
+    "director": "Paul Thomas Anderson",
+    "genre": [
+      "Thriller",
+      "Crime",
+      "Comedy"
+    ],
+    "height": 1080,
+    "id": "efbc1b94-2a74-497e-9c7e-8931d1276d98",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkk28l-fzsh7m9y.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkk28l-fzsh7m9y.jpg",
+    "movie_title": "One Battle After Another",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkk28l-fzsh7m9y-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkk28l-fzsh7m9y-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -11638,6 +12960,36 @@
     "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/muczi5q4-jwls9huj-t.jpg",
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/muczi5q4-jwls9huj-t.jpg",
     "width": 1513,
+    "year": "2025"
+  },
+  {
+    "actors": [
+      "Leonardo DiCaprio",
+      "Sean Penn",
+      "Chase Infiniti",
+      "Benicio del Toro"
+    ],
+    "added_at": "2026-11-18T20:23:55.175192+00:00",
+    "color_b": 153,
+    "color_g": 184,
+    "color_r": 172,
+    "director": "Paul Thomas Anderson",
+    "genre": [
+      "Thriller",
+      "Crime",
+      "Comedy"
+    ],
+    "height": 1080,
+    "id": "f2bf608a-900a-4e74-a208-06a0265269c0",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjvlm-ti0ojxtv.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjvlm-ti0ojxtv.jpg",
+    "movie_title": "One Battle After Another",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwmkjvlm-ti0ojxtv-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwmkjvlm-ti0ojxtv-t.jpg",
+    "width": 1920,
     "year": "2025"
   },
   {
@@ -12031,6 +13383,35 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/muu2p3z3-9tr9azja-t.jpg",
     "width": 1600,
     "year": "2007"
+  },
+  {
+    "actors": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson",
+      "Javier Bardem"
+    ],
+    "added_at": "2026-11-22T14:34:25.469704+00:00",
+    "color_b": 148,
+    "color_g": 158,
+    "color_r": 164,
+    "director": "Denis Villeneuve",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "height": 1080,
+    "id": "fbb02a70-fea8-43fc-8ec7-10854de7a5e8",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtubg-b33y1bqx.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtubg-b33y1bqx.jpg",
+    "movie_title": "Dune: Part Two",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mwrxtubg-b33y1bqx-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtubg-b33y1bqx-t.jpg",
+    "width": 1920,
+    "year": "2024"
   },
   {
     "actors": [
