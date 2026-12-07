@@ -1,6 +1,36 @@
 [
   {
     "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 36,
+    "color_g": 41,
+    "color_r": 30,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "0063589f-9b41-4f81-b242-c37afcc694cf",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4vuo-ped9vv2h.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4vuo-ped9vv2h.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4vuo-ped9vv2h-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4vuo-ped9vv2h-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Daniel Day-Lewis",
       "Paul Dano",
       "Kevin J. O'Connor",
@@ -452,6 +482,36 @@
   },
   {
     "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 37,
+    "color_g": 38,
+    "color_r": 26,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "079672ee-a793-4397-a38a-845150ea485f",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4wev-g741fnzs.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4wev-g741fnzs.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4wev-g741fnzs-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4wev-g741fnzs-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Leonardo DiCaprio",
       "Tom Hardy",
       "Domhnall Gleeson",
@@ -840,6 +900,36 @@
   },
   {
     "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 113,
+    "color_g": 147,
+    "color_r": 148,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "10b99b8c-b19e-4aea-ad52-97c88b1d1e91",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4rlo-7eapp37j.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4rlo-7eapp37j.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4rlo-7eapp37j-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4rlo-7eapp37j-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Christian Bale",
       "Heath Ledger",
       "Aaron Eckhart",
@@ -958,6 +1048,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mwrxtst0-rukaab7d-t.jpg",
     "width": 1920,
     "year": "2024"
+  },
+  {
+    "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 20,
+    "color_g": 33,
+    "color_r": 40,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "122b4dd5-9b04-4d4d-8a1f-5369beeb54fd",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4tid-0n2a785w.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4tid-0n2a785w.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4tid-0n2a785w-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4tid-0n2a785w-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -1081,6 +1201,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/murqcakh-3yxtmhsx-t.jpg",
     "width": 1600,
     "year": "2013"
+  },
+  {
+    "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 28,
+    "color_g": 39,
+    "color_r": 16,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "150ba486-86a9-4c4d-ae71-a2be1233499d",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4g60-eiuui4u3.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4g60-eiuui4u3.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4g60-eiuui4u3-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4g60-eiuui4u3-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -2163,6 +2313,36 @@
   },
   {
     "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 21,
+    "color_g": 28,
+    "color_r": 25,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "2629ebad-663b-439d-b189-99daa8d3a581",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4xwa-1e50qtek.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4xwa-1e50qtek.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4xwa-1e50qtek-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4xwa-1e50qtek-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Ryan Gosling",
       "Carey Mulligan",
       "Bryan Cranston",
@@ -2281,6 +2461,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mtomp8ef-mp6dmcyf-t.jpg",
     "width": 1600,
     "year": "2014"
+  },
+  {
+    "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 22,
+    "color_g": 34,
+    "color_r": 13,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "273fe41b-e4c0-40a7-8add-4b821aeb2945",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4lzy-jy23dkg3.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4lzy-jy23dkg3.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4lzy-jy23dkg3-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4lzy-jy23dkg3-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -2652,6 +2862,36 @@
   },
   {
     "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 61,
+    "color_g": 58,
+    "color_r": 49,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "2d6008e6-34db-4ece-aa92-899decb3bb96",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4pxi-ca67oq8e.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4pxi-ca67oq8e.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4pxi-ca67oq8e-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4pxi-ca67oq8e-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Jake Gyllenhaal",
       "Michael Peña",
       "Natalie Martinez",
@@ -2708,6 +2948,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mt2sml80-lhvybe03-t.jpg",
     "width": 1600,
     "year": "1994"
+  },
+  {
+    "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 47,
+    "color_g": 67,
+    "color_r": 42,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "305ff0e2-ff7a-4afd-8f55-43a8d172cfc2",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4oku-6wx3v3ph.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4oku-6wx3v3ph.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4oku-6wx3v3ph-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4oku-6wx3v3ph-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -3133,6 +3403,36 @@
   },
   {
     "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 70,
+    "color_g": 78,
+    "color_r": 54,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "3a7dc0f0-73bc-46aa-9e6f-5350d695c511",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4ihm-nv20oeyt.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4ihm-nv20oeyt.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4ihm-nv20oeyt-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4ihm-nv20oeyt-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Leonardo DiCaprio",
       "Joseph Gordon-Levitt",
       "Ken Watanabe",
@@ -3278,6 +3578,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mv2gqb1s-4lqrdgxp-t.jpg",
     "width": 1280,
     "year": "2001"
+  },
+  {
+    "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 16,
+    "color_g": 26,
+    "color_r": 25,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "3e40e166-b477-4676-9c57-f412b531b98b",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4slf-wg8l8ypc.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4slf-wg8l8ypc.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4slf-wg8l8ypc-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4slf-wg8l8ypc-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -4006,6 +4336,36 @@
   },
   {
     "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 19,
+    "color_g": 30,
+    "color_r": 15,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "4b348743-7ed1-450f-81d4-46907ed8c01d",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4m1b-p2byxp0v.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4m1b-p2byxp0v.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4m1b-p2byxp0v-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4m1b-p2byxp0v-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Jean Reno",
       "Natalie Portman",
       "Gary Oldman",
@@ -4185,6 +4545,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mt2pui54-uyl69w45-t.jpg",
     "width": 1600,
     "year": "2015"
+  },
+  {
+    "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 44,
+    "color_g": 39,
+    "color_r": 13,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "4e76fea1-211a-40e0-a38b-517577798ad0",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4i28-xtomjxta.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4i28-xtomjxta.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4i28-xtomjxta-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4i28-xtomjxta-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -4755,6 +5145,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/muu2p2q0-764s5q2f-t.jpg",
     "width": 1600,
     "year": "2007"
+  },
+  {
+    "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 97,
+    "color_g": 88,
+    "color_r": 60,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "598a53c6-cac2-4a2b-9ab5-249a3ab4984f",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4xs3-cdbr3urk.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4xs3-cdbr3urk.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4xs3-cdbr3urk-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4xs3-cdbr3urk-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -5714,6 +6134,36 @@
   },
   {
     "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 57,
+    "color_g": 62,
+    "color_r": 40,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "6e9a736e-e4b6-4111-8940-82a052c2562c",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4g5z-1k83ogtf.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4g5z-1k83ogtf.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4g5z-1k83ogtf-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4g5z-1k83ogtf-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Edward Norton",
       "Brad Pitt",
       "Helena Bonham Carter",
@@ -5770,6 +6220,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mt39ezly-4kq1azuv-t.jpg",
     "width": 1600,
     "year": "2015"
+  },
+  {
+    "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 19,
+    "color_g": 30,
+    "color_r": 33,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "717c3669-1045-4179-a38c-6587c0e68dbf",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4ycq-29odtkel.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4ycq-29odtkel.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4ycq-29odtkel-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4ycq-29odtkel-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -5861,6 +6341,36 @@
   },
   {
     "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 26,
+    "color_g": 39,
+    "color_r": 10,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "7368116e-d650-4e96-8cc2-f1f4120a7c09",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4o84-ilmbfog6.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4o84-ilmbfog6.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4o84-ilmbfog6-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4o84-ilmbfog6-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Ryan Gosling",
       "Carey Mulligan",
       "Bryan Cranston",
@@ -5891,6 +6401,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mw4byxh0-6g65ttqi-t.jpg",
     "width": 1920,
     "year": "2011"
+  },
+  {
+    "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 62,
+    "color_g": 93,
+    "color_r": 92,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "73e0d27f-eab3-4c40-942d-67fe2aeda77b",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4rq0-e8a23p6s.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4rq0-e8a23p6s.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4rq0-e8a23p6s-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4rq0-e8a23p6s-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -6044,6 +6584,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mt2x6m6u-axubml59-t.jpg",
     "width": 1024,
     "year": "2009"
+  },
+  {
+    "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 133,
+    "color_g": 122,
+    "color_r": 43,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "7516f3fb-e1db-4ddd-a513-309148081cc4",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4vto-epywy5ld.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4vto-epywy5ld.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4vto-epywy5ld-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4vto-epywy5ld-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -6526,6 +7096,36 @@
   },
   {
     "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 71,
+    "color_g": 65,
+    "color_r": 41,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "7d469957-dc5c-4018-9abc-159ee95ca694",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4u0z-4kd1trae.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4u0z-4kd1trae.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4u0z-4kd1trae-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4u0z-4kd1trae-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Elijah Wood",
       "Ian McKellen",
       "Viggo Mortensen",
@@ -6768,6 +7368,66 @@
   },
   {
     "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 115,
+    "color_g": 97,
+    "color_r": 69,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "80838c99-0dcc-4328-9cc6-d8e26e5ec776",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4t7p-x260hfz6.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4t7p-x260hfz6.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4t7p-x260hfz6-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4t7p-x260hfz6-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 131,
+    "color_g": 116,
+    "color_r": 70,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "80c32ab3-831c-4a7b-955a-23c5fd54de9e",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4pwu-dgahit6j.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4pwu-dgahit6j.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4pwu-dgahit6j-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4pwu-dgahit6j-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Matthew McConaughey",
       "Anne Hathaway",
       "Michael Caine",
@@ -6919,6 +7579,36 @@
   },
   {
     "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 79,
+    "color_g": 78,
+    "color_r": 30,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "853b9e5f-2bf6-4d97-bfad-debd13b5257a",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4oyj-ido6ad2m.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4oyj-ido6ad2m.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4oyj-ido6ad2m-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4oyj-ido6ad2m-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Aaron Taylor-Johnson",
       "Alfie Williams",
       "Ralph Fiennes",
@@ -6945,6 +7635,36 @@
     "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/muczi17x-v3evxhmv-t.jpg",
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/muczi17x-v3evxhmv-t.jpg",
     "width": 1501,
+    "year": "2025"
+  },
+  {
+    "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 17,
+    "color_g": 27,
+    "color_r": 19,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "8781a684-6c5b-456a-a1f7-28adb1a372d9",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4ni0-of7ca3fu.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4ni0-of7ca3fu.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4ni0-of7ca3fu-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4ni0-of7ca3fu-t.jpg",
+    "width": 1920,
     "year": "2025"
   },
   {
@@ -7851,6 +8571,36 @@
   },
   {
     "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 10,
+    "color_g": 20,
+    "color_r": 16,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "976eff3c-2274-49d5-b7c5-6fc4021914e2",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4l4g-ppvmd0uv.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4l4g-ppvmd0uv.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4l4g-ppvmd0uv-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4l4g-ppvmd0uv-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Timothée Chalamet",
       "Zendaya",
       "Rebecca Ferguson",
@@ -8062,6 +8812,36 @@
   },
   {
     "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 14,
+    "color_g": 19,
+    "color_r": 10,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "9b3464a3-753b-4275-8085-07bc755e53c5",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4z8b-r0swiixi.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4z8b-r0swiixi.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4z8b-r0swiixi-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4z8b-r0swiixi-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Jake Gyllenhaal",
       "Michael Peña",
       "Natalie Martinez",
@@ -8148,6 +8928,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mt2smlel-7soob6ca-t.jpg",
     "width": 1600,
     "year": "1994"
+  },
+  {
+    "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 46,
+    "color_g": 52,
+    "color_r": 39,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "9d433e69-9218-4b1d-97b6-fca2a06af797",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4mja-qqtfvz15.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4mja-qqtfvz15.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4mja-qqtfvz15-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4mja-qqtfvz15-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -9120,6 +9930,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mw4bz26o-htt90x49-t.jpg",
     "width": 1920,
     "year": "2011"
+  },
+  {
+    "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 110,
+    "color_g": 100,
+    "color_r": 66,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "af265791-35b5-4444-9f35-10d7b371d1eb",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4i4f-9g96lpzh.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4i4f-9g96lpzh.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4i4f-9g96lpzh-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4i4f-9g96lpzh-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -11045,6 +11885,36 @@
   },
   {
     "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 35,
+    "color_g": 51,
+    "color_r": 29,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "ced68601-515e-41b6-aec4-c4219b4b70bb",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4g60-83xjknpo.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4g60-83xjknpo.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4g60-83xjknpo-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4g60-83xjknpo-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Aaron Taylor-Johnson",
       "Alfie Williams",
       "Ralph Fiennes",
@@ -11287,6 +12157,36 @@
   },
   {
     "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 97,
+    "color_g": 110,
+    "color_r": 108,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "d364e7d1-0c97-4754-8401-708cc6ecc0dc",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4jq4-56q527ja.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4jq4-56q527ja.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4jq4-56q527ja-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4jq4-56q527ja-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Daniel Day-Lewis",
       "Paul Dano",
       "Kevin J. O'Connor",
@@ -11402,6 +12302,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mtomp5fy-s4u0l2bk-t.jpg",
     "width": 1600,
     "year": "2014"
+  },
+  {
+    "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 43,
+    "color_g": 76,
+    "color_r": 91,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "d615625a-feb6-4ee6-8c97-0616c048cf25",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4qiq-swvyp007.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4qiq-swvyp007.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4qiq-swvyp007-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4qiq-swvyp007-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
@@ -12428,6 +13358,36 @@
   },
   {
     "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 48,
+    "color_g": 53,
+    "color_r": 25,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "eb6624e1-c3d2-4995-b51f-e6e121cac0e1",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4jt0-wbl5oz86.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4jt0-wbl5oz86.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4jt0-wbl5oz86-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4jt0-wbl5oz86-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Malin Akerman",
       "Patrick Wilson",
       "Billy Crudup",
@@ -13208,6 +14168,36 @@
   },
   {
     "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 81,
+    "color_g": 72,
+    "color_r": 47,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "f615debf-a0ce-43ec-9e4f-481c8d2b3ddc",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4urz-fbclrnzl.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4urz-fbclrnzl.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4urz-fbclrnzl-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4urz-fbclrnzl-t.jpg",
+    "width": 1920,
+    "year": "2025"
+  },
+  {
+    "actors": [
       "Christian Bale",
       "Heath Ledger",
       "Aaron Eckhart",
@@ -13355,6 +14345,36 @@
     "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mve02k5d-r8up9lk8-t.jpg",
     "width": 1920,
     "year": "2010"
+  },
+  {
+    "actors": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Christoph Waltz",
+      "Mia Goth"
+    ],
+    "added_at": "2026-12-04T10:22:56.861054+00:00",
+    "color_b": 53,
+    "color_g": 55,
+    "color_r": 36,
+    "director": "Guillermo del Toro",
+    "genre": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "height": 1038,
+    "id": "fb7355a3-e5df-4c63-8b95-5ad257ec0be7",
+    "image_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4k62-gje0r1mr.jpg",
+    "image_type": "upload",
+    "image_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4k62-gje0r1mr.jpg",
+    "movie_title": "Frankenstein",
+    "note": "",
+    "owner_id": "a7c08668-b55b-4071-89b7-c732c5422829",
+    "thumb_path": "a7c08668-b55b-4071-89b7-c732c5422829/mx8u4k62-gje0r1mr-t.jpg",
+    "thumb_url": "https://aygykkkqepqaqebprcuj.supabase.co/storage/v1/object/public/frame-images/a7c08668-b55b-4071-89b7-c732c5422829/mx8u4k62-gje0r1mr-t.jpg",
+    "width": 1920,
+    "year": "2025"
   },
   {
     "actors": [
