@@ -956,6 +956,295 @@
     font-size:12px;
     letter-spacing:0.04em;
   }
+  /* ---------- the page takes the colour of the film ---------- */
+  @property --glow{ syntax:'<color>'; inherits:true; initial-value:#33291b; }
+  .ambient{
+    position:fixed; inset:0; z-index:-1; pointer-events:none;
+    transition:--glow 1.5s ease;
+    background:
+      radial-gradient(ellipse 95% 65% at 50% -5%, color-mix(in srgb, var(--glow) 46%, transparent), transparent 72%),
+      radial-gradient(ellipse 75% 60% at 100% 105%, color-mix(in srgb, var(--glow) 34%, transparent), transparent 70%),
+      var(--bg);
+  }
+
+  /* ---------- hero ---------- */
+  :root{ --reel-h:148px; }
+  header.hero{
+    height:calc(100vh - var(--reel-h)); height:calc(100svh - var(--reel-h));
+    min-height:420px;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:0 28px 22px;
+    text-align:left;
+    border-bottom:none;
+    background:#070708;
+    isolation:isolate;
+    cursor:pointer;
+  }
+  /* The clipping lives here and not on the header, or it would cut off the
+     sign-in panel that drops down over the picture. */
+  .hero-stage{ position:absolute; inset:0; overflow:hidden; z-index:-1; }
+  .hero-stage canvas, .hero-slide{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .hero-slide{ object-fit:cover; object-position:50% 38%; opacity:0; transition:opacity 1.4s ease; }
+  .hero-slide.show{ opacity:1; }
+  .hero-stage::after{
+    content:''; position:absolute; inset:0; z-index:1;
+    background:
+      radial-gradient(ellipse 58% 78% at 8% 100%, rgba(7,7,8,0.62), rgba(7,7,8,0.44) 55%, transparent),
+      linear-gradient(to top, rgba(7,7,8,0.90), rgba(7,7,8,0.62) 24%, rgba(7,7,8,0.44) 40%, transparent 66%),
+      linear-gradient(to bottom, rgba(7,7,8,0.50), transparent 20%);
+  }
+  .hero .brand{
+    font-size:min(23.4vw, 58vh);
+    line-height:0.78;
+    letter-spacing:0;
+    margin:0 0 0 -0.008em;
+    display:flex;
+    white-space:nowrap;
+    overflow:hidden;
+    padding-top:0.06em;
+    filter:drop-shadow(0 0 24px rgba(0,0,0,0.5)); /* on the whole word: per letter, each would shade the one before it */
+  }
+  .hero .brand span{ display:block; animation:letterUp 1.1s cubic-bezier(.16,.9,.2,1) both; animation-delay:calc(var(--i) * 45ms + 150ms); }
+  @keyframes letterUp{ from{ transform:translateY(105%); } to{ transform:none; } }
+  /* A title card first, across the whole frame; then it steps aside for the picture. */
+  @media (min-width:680px){
+    .hero .brand{ transform-origin:0 100%; animation:stepAside 1.3s cubic-bezier(.7,0,.15,1) 2s forwards; }
+    @keyframes stepAside{ to{ transform:scale(0.42); } }
+  }
+  .hero-foot{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-top:16px; }
+  .hero .tagline{ margin:0; max-width:440px; color:#cfc9be; }
+  .hero-caption{
+    flex:none; max-width:50%;
+    background:none; border:none; padding:0;
+    color:var(--text); text-align:right;
+    font-size:12px; letter-spacing:0.02em; line-height:1.5;
+    opacity:0; transform:translateY(8px); transition:opacity .5s ease, transform .5s ease;
+  }
+  .hero-caption.show{ opacity:1; transform:none; }
+  .hero-caption b{ font-weight:500; }
+  .hero-caption span{ color:#c2bcb1; }
+  .hero-caption:hover b{ color:var(--amber); }
+  .hero-caption i{ display:block; height:2px; margin-top:8px; background:rgba(236,231,220,0.22); position:relative; overflow:hidden; }
+  .hero-caption i::after{ content:''; position:absolute; inset:0; background:var(--amber); transform-origin:0 50%; animation:heroTime 7s linear both; }
+  @keyframes heroTime{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+  .hero .count-badge{ position:absolute; top:18px; left:28px; margin:0; background:rgba(10,10,11,0.72); }
+  .hero .mode-badge{ position:absolute; top:52px; left:28px; margin:0; }
+  .hero .mode-badge.local{ color:#a9c6c9; opacity:1; background:rgba(10,10,11,0.72); padding:4px 9px; border-radius:5px; }
+  .hero .auth-box{ cursor:default; }
+  .hero .auth-box > .auth-link{ opacity:1; color:#d8d2c6; background:rgba(10,10,11,0.72); padding:4px 9px; border-radius:5px; }
+
+  /* ---------- the reel: a strip of film that runs as you scroll ---------- */
+  .reel{
+    position:relative; height:var(--reel-h); overflow:hidden;
+    background:#0a0807;
+    cursor:grab; touch-action:pan-y; user-select:none;
+  }
+  .reel.held{ cursor:grabbing; }
+  .reel-track{
+    position:absolute; top:0; left:0; height:100%;
+    display:flex; gap:7px; padding:21px 0;
+    will-change:transform;
+    --hole:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='9'%3E%3Crect x='5' width='12' height='9' rx='2.4' fill='%23423a30'/%3E%3C/svg%3E");
+    background:var(--hole) 0 6px / var(--pitch, 22px) 9px repeat-x, var(--hole) 0 calc(100% - 6px) / var(--pitch, 22px) 9px repeat-x;
+  }
+  .reel-frame{
+    flex:none; height:100%; padding:0; border:0; border-radius:3px; overflow:hidden; position:relative;
+    background:#141110; cursor:inherit;
+  }
+  .reel-frame img{ height:100%; width:100%; display:block; object-fit:cover; pointer-events:none; opacity:0.82; transition:opacity .25s ease, transform .5s ease; }
+  .reel-frame::after{
+    content:attr(data-title); position:absolute; left:0; right:0; bottom:0;
+    padding:16px 9px 7px; text-align:left;
+    font:500 11px/1.2 'JetBrains Mono', monospace; color:var(--text);
+    background:linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+    opacity:0; transition:opacity .2s ease;
+  }
+  @media (hover:hover){
+    .reel-frame:hover img{ opacity:1; transform:scale(1.05); }
+    .reel-frame:hover::after{ opacity:1; }
+  }
+
+  /* ---------- controls ---------- */
+  main{ max-width:1800px; padding:0 28px 80px; overflow-x:clip; } /* a frame standing up leans past the edge */
+  .controls{
+    position:sticky; top:0; z-index:20;
+    display:flex; flex-wrap:wrap; gap:8px;
+    margin:0 -28px 20px; padding:14px 28px;
+    background:rgba(12,12,13,0.62);
+    -webkit-backdrop-filter:blur(18px) saturate(1.3); backdrop-filter:blur(18px) saturate(1.3);
+    border-bottom:1px solid var(--border);
+  }
+  .controls .toolbar{ flex:1 1 560px; min-width:0; gap:8px; margin:0; }
+  .controls .filter-bar{ flex:0 1 auto; min-width:0; flex-wrap:nowrap; gap:8px; margin:0; }
+  .controls .toolbar #searchInput, .controls select, .controls .btn{
+    background:rgba(236,231,220,0.06);
+    border:1px solid transparent;
+    border-radius:100px;
+    padding:9px 16px;
+    font:400 12px/1.4 'JetBrains Mono', monospace;
+    color:var(--text);
+    transition:background .2s ease, border-color .2s ease;
+  }
+  .controls select{ max-width:190px; }
+  .controls select option{ background:var(--bg-raised); }
+  .controls .btn{ display:inline-flex; align-items:center; gap:7px; }
+  .controls .btn:hover, .controls select:hover{ background:rgba(236,231,220,0.13); }
+  .controls .toolbar #searchInput:focus{ border-color:var(--amber); outline:none; }
+  .ico{ width:15px; height:15px; flex:none; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .lb-btn .ico{ width:18px; height:18px; }
+
+  /* ---------- films: whole frames, set in rows like a contact sheet ---------- */
+  .grid{ columns:auto; }
+  .frame-row{ display:flex; gap:12px; margin-bottom:12px; }
+  .frame-row > *{ min-width:0; margin:0; }
+  .card{
+    container-type:inline-size;
+    background:none; border:none; border-radius:6px;
+    animation:none;
+    transition:opacity .35s ease;
+  }
+  .card:hover{ transform:none; }
+  .card-media{ position:relative; overflow:hidden; background:#0a0a0b; border-radius:6px; }
+  .card-media > img:first-child{ transition:transform 1.1s cubic-bezier(.2,.7,.2,1); }
+  .card .card-still{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .28s ease; background:none; }
+  .card .card-still.show{ opacity:1; }
+  .card .meta{
+    position:absolute; inset:auto 0 0; z-index:2; pointer-events:none;
+    display:flex; align-items:flex-end; justify-content:space-between; gap:14px;
+    padding:clamp(48px, 15cqw, 150px) clamp(13px, 2.6cqw, 30px) clamp(12px, 2.2cqw, 26px);
+    background:linear-gradient(to top, rgba(4,4,5,0.90), rgba(4,4,5,0.62) 45%, rgba(4,4,5,0.34) 70%, transparent);
+    border-radius:0 0 6px 6px;
+  }
+  .card .meta > div{ min-width:0; }
+  .card .title{
+    font-family:'Bebas Neue', sans-serif; letter-spacing:0.015em;
+    font-size:clamp(26px, 7.4cqw, 96px); line-height:0.92; margin:0;
+    text-wrap:balance; text-shadow:0 0 0.6em rgba(0,0,0,0.65);
+  }
+  .card .title .year{ font-size:max(11px, 0.3em); color:#c2bcb1; letter-spacing:0; vertical-align:0.18em; }
+  .card .credit{
+    margin:7px 0 0; font:400 clamp(10.5px, 1.7cqw, 13px)/1.4 'JetBrains Mono', monospace; color:#c2bcb1;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .card .frame-no{
+    position:static; flex:none; padding:0; background:none; color:var(--amber);
+    font-size:clamp(10.5px, 1.7cqw, 13px); line-height:1.4;
+  }
+  .card-ticks{
+    position:absolute; left:0; right:0; bottom:0; z-index:3;
+    display:flex; gap:2px; opacity:0; transition:opacity .2s ease; pointer-events:none;
+  }
+  .card.playing .card-ticks{ opacity:1; }
+  .card-ticks i{ flex:1; height:3px; background:rgba(236,231,220,0.25); }
+  .card-ticks i.on{ background:var(--amber); }
+  @media (hover:hover){
+    .grid:has(.card:hover) .card:not(:hover){ opacity:0.55; }
+    .card:hover .card-media > img:first-child{ transform:scale(1.04); }
+  }
+
+  /* Frames stand up as they come into view. */
+  .reveal{ opacity:0; transform:perspective(1300px) translateY(70px) rotateX(-16deg) scale(0.95); transform-origin:50% 100%; }
+  .reveal.in{ opacity:1; transform:none; transition:opacity .7s ease, transform 1s cubic-bezier(.16,.9,.2,1); transition-delay:calc(var(--n, 0) * 80ms); }
+
+  /* ---------- a film ---------- */
+  .movie-view{ --mv-top:min(82vh, 860px); overflow-x:hidden; }
+  .mv-hero{ position:absolute; top:0; left:0; right:0; height:var(--mv-top); z-index:1; overflow:hidden; background:#0a0a0b; cursor:zoom-in;
+    -webkit-mask-image:linear-gradient(#000 52%, transparent); mask-image:linear-gradient(#000 52%, transparent); }
+  .mv-hero img{ width:100%; height:100%; object-fit:cover; object-position:50% 38%; display:block; }
+  .mv-header{ position:relative; min-height:var(--mv-top); align-items:flex-end; padding:0 28px 26px; pointer-events:none; }
+  .mv-header > *{ pointer-events:auto; }
+  /* Runs on past the header, so the shade has no edge where the frames begin. */
+  .mv-header::before{ content:''; position:absolute; z-index:-1; inset:0 0 -140px; pointer-events:none;
+    background:linear-gradient(to top, transparent, rgba(5,5,6,0.72) 26%, rgba(5,5,6,0.56) 50%, transparent 86%); }
+  .mv-title{
+    font-family:'Bebas Neue', sans-serif; font-weight:400; letter-spacing:0.005em;
+    font-size:min(15vw, 210px); line-height:0.84; margin:0 0 16px -0.02em;
+    text-wrap:balance; text-shadow:0 0 0.35em rgba(0,0,0,0.6);
+  }
+  .mv-title.long{ font-size:min(9.5vw, 128px); line-height:0.9; }
+  .mv-title .year{ font-size:max(14px, 0.14em); color:#d2ccc1; letter-spacing:0; vertical-align:0.3em; }
+  .mv-actors{ font-size:12px; color:#c2bcb1; margin-top:12px; }
+  .mv-header .tag-chip{ background:rgba(10,10,11,0.55); }
+  .mv-header .tag-chip.director{ color:#a9c6c9; }
+  .mv-controls{ position:fixed; top:18px; right:24px; z-index:6; }
+  .mv-controls .lb-btn{ background:rgba(10,10,11,0.6); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-radius:50%; width:42px; height:42px; }
+  .mv-controls .lb-btn:hover{ background:rgba(40,40,42,0.8); }
+  .mv-grid{ columns:auto; padding:10px 28px 40px; }
+  .mv-thumb{ border-radius:5px; border-width:0; }
+  .mv-thumb img{ transition:transform .8s cubic-bezier(.2,.7,.2,1); }
+  .mv-thumb.selected{ box-shadow:none; outline:3px solid var(--amber); outline-offset:-3px; }
+  @media (hover:hover){ .mv-thumb:hover{ transform:none; } .mv-thumb:hover img{ transform:scale(1.035); } }
+  .mv-next{
+    position:relative; z-index:1; display:block; width:100%; height:min(62vh, 620px);
+    padding:0; border:0; background:#070708; color:var(--text); text-align:left; overflow:hidden;
+  }
+  .mv-next img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 38%; opacity:0.6; transition:opacity .5s ease, transform 1.4s cubic-bezier(.2,.7,.2,1); }
+  .mv-next:hover img{ opacity:0.9; transform:scale(1.04); }
+  .mv-next::after{ content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(4,4,5,0.85), transparent 65%); }
+  .mv-next span{ position:absolute; z-index:1; left:28px; right:28px; bottom:26px; font:400 min(11vw, 150px)/0.86 'Bebas Neue', sans-serif; }
+  .mv-next span small{ display:block; font:400 12px/1.4 'JetBrains Mono', monospace; color:var(--amber); margin-bottom:12px; }
+
+  /* Kept within reach while scrolling through the stills to pick them. */
+  .mv-bulk-bar.show{ position:fixed; left:0; right:0; bottom:0; z-index:6; background:rgba(12,12,13,0.86); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); border-top:1px solid var(--border); }
+
+  .lightbox.open .lb-media{ animation:lbIn .45s cubic-bezier(.16,.9,.2,1) both; }
+  @keyframes lbIn{ from{ opacity:0; transform:scale(0.94); } to{ opacity:1; transform:none; } }
+
+  /* The clicked frame grows into the film's first screen, and shrinks back. */
+  ::view-transition-group(film-cover){ animation-duration:.62s; animation-timing-function:cubic-bezier(.3,.8,.2,1); }
+  ::view-transition-old(film-cover), ::view-transition-new(film-cover){ height:100%; object-fit:cover; }
+  ::view-transition-old(root), ::view-transition-new(root){ animation-duration:.45s; }
+
+  body:not(.is-owner) .add-wrap{ padding-top:0; }
+  body:not(.is-owner) #exportBtn{ display:none; }
+
+  @media (prefers-reduced-motion: reduce) and (min-width:680px){ .hero .brand{ transform:scale(0.42); } }
+  @media (max-width:679px){
+    :root{ --reel-h:112px; }
+    .hero-stage::after{ background:linear-gradient(to top, rgba(7,7,8,0.92), rgba(7,7,8,0.66) 26%, rgba(7,7,8,0.54) 40%, transparent 66%), linear-gradient(to bottom, rgba(7,7,8,0.50), transparent 20%); }
+    header.hero{ padding:0 16px 16px; }
+    .hero .brand{ font-size:24.4vw; }
+    .hero-foot{ flex-direction:column; align-items:flex-start; gap:12px; margin-top:12px; }
+    .hero .tagline{ font-size:13.5px; }
+    .hero-caption{ text-align:left; max-width:100%; width:100%; }
+    .hero .count-badge, .hero .mode-badge{ left:16px; }
+    .hero .auth-box{ right:16px; }
+    .reel-track{ gap:5px; padding:18px 0; background-position:0 5px, 0 calc(100% - 5px); }
+    main{ padding:0 0 60px; }
+    .controls{ position:relative; margin:0 0 6px; padding:12px 16px; }
+    .controls .toolbar{ flex:1 1 100%; }
+    .controls .toolbar #searchInput{ min-width:100%; }
+    .controls .filter-bar{ flex:1 1 100%; }
+    .controls .filter-bar select{ flex:1 1 0; min-width:0; max-width:none; }
+    .controls .toolbar select{ flex:1; max-width:none; }
+    .frame-row{ gap:6px; margin-bottom:6px; }
+    .card, .card-media, .card .meta{ border-radius:0; }
+    .card .title{ font-size:clamp(30px, 10.5cqw, 60px); }
+    .card .meta{ padding:76px 16px 15px; background:linear-gradient(to top, rgba(4,4,5,0.90), rgba(4,4,5,0.64) 50%, rgba(4,4,5,0.46) 74%, transparent); }
+    .color-grid, .color-bar, .main-note{ margin-left:16px; margin-right:16px; }
+    .movie-view{ --mv-top:62vh; }
+    .mv-header{ padding:0 16px 18px; }
+    .mv-header::before{ background:linear-gradient(to top, transparent, rgba(5,5,6,0.74) 26%, rgba(5,5,6,0.66) 58%, transparent 92%); }
+    .mv-title{ font-size:min(21vw, 232vw / var(--longest, 8)); }
+    .mv-title.long{ font-size:min(14vw, 232vw / var(--longest, 8)); }
+    .mv-title .year{ display:block; line-height:1; margin-top:10px; }
+    .mv-controls{ top:14px; right:14px; gap:8px; }
+    .mv-grid{ padding:6px 0 24px; }
+    .mv-thumb{ border-radius:0; }
+    .mv-music-bar, .mv-bulk-bar{ padding-left:16px; padding-right:16px; }
+    .mv-bulk-bar.show{ flex-wrap:wrap; gap:8px; }
+    .mv-bulk-bar.show #mvBulkCount{ flex:1 1 60%; }
+    .mv-bulk-bar .btn{ white-space:nowrap; }
+    .mv-next{ height:46vh; }
+    .mv-next span{ left:16px; right:16px; bottom:18px; font-size:16vw; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; }
+    .hero .brand, .hero .brand span{ animation:none; }
+    .hero-caption i{ display:none; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*){ animation:none !important; }
+  }
+
   footer a{ color:var(--amber); text-decoration:none; }
   footer a:hover{ text-decoration:underline; }
   .contact{ margin-top:10px; }
@@ -966,11 +1255,16 @@
 
   <div class="fatal-banner mono" id="fatalBanner"></div>
 
-  <div class="sprockets" id="sprocketsTop"></div>
 
-  <header>
-    <h1 class="brand display">Framestill<span class="dot">.</span></h1>
-    <p class="tagline">A running log of frames worth freezing — pulled from movies, kept in one place.</p>
+  <div class="ambient" id="ambient" aria-hidden="true"></div>
+
+  <header class="hero" id="hero">
+    <div class="hero-stage" id="heroStage" aria-hidden="true"></div>
+    <h1 class="brand display" aria-label="Framestill"><span style="--i:0">F</span><span style="--i:1">r</span><span style="--i:2">a</span><span style="--i:3">m</span><span style="--i:4">e</span><span style="--i:5">s</span><span style="--i:6">t</span><span style="--i:7">i</span><span style="--i:8">l</span><span style="--i:9">l</span><span class="dot" style="--i:10">.</span></h1>
+    <div class="hero-foot">
+      <p class="tagline">A running log of frames worth freezing — pulled from movies, kept in one place.</p>
+      <button type="button" class="hero-caption mono" id="heroCaption"></button>
+    </div>
     <span class="count-badge mono" id="countBadge" style="display:none;"></span>
     <div class="mode-badge mono" id="modeBadge"></div>
 
@@ -1008,6 +1302,8 @@
       <div class="auth-msg mono" id="authMsg"></div>
     </div>
   </header>
+
+  <div class="reel" id="reel" aria-hidden="true"><div class="reel-track" id="reelTrack"></div></div>
 
   <div class="add-wrap">
     <button class="toggle-add" id="toggleAdd" aria-expanded="false">+ Log frames</button>
@@ -1084,6 +1380,7 @@
   </div>
 
   <main>
+    <div class="controls">
     <div class="toolbar" id="toolbar">
       <input type="text" id="searchInput" class="mono" placeholder="Search movies, directors, notes…">
       <select id="sortSelect" class="mono">
@@ -1092,10 +1389,10 @@
         <option value="alpha">A–Z</option>
         <option value="shots">Most shots</option>
       </select>
-      <button type="button" class="btn" id="randomBtn" title="Jump to a random frame">&#127922; Random</button>
-      <button type="button" class="btn" id="colorModeBtn" title="Browse frames by color">&#127912; Colors</button>
-      <button type="button" class="btn" id="favoritesBtn" style="display:none;" title="Your favorite frames">&#9825; Favorites</button>
-      <button type="button" class="btn" id="statsBtn" style="display:none;" title="Site visit stats">&#128202; Stats</button>
+      <button type="button" class="btn" id="randomBtn" title="Jump to a random frame"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.6 8.6h.01M15.4 8.6h.01M12 12h.01M8.6 15.4h.01M15.4 15.4h.01" stroke-width="2.4"/></svg>Random</button>
+      <button type="button" class="btn" id="colorModeBtn" title="Browse frames by color"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.4 3.9 6 6.900 6 10.100a6 6 0 0 1-12 0c0-3.200 2.600-6.200 6-10.100z"/></svg>Colors</button>
+      <button type="button" class="btn" id="favoritesBtn" style="display:none;" title="Your favorite frames"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.100A4.200 4.200 0 0 1 12 7.300a4.200 4.200 0 0 1 7.500 2.600C19.500 15.400 12 20 12 20z"/></svg>Favorites</button>
+      <button type="button" class="btn" id="statsBtn" style="display:none;" title="Site visit stats"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Stats</button>
       <button type="button" class="btn" id="exportBtn">Export</button>
       <button type="button" class="btn" id="importBtn">Import</button>
       <input type="file" id="importFile" accept="application/json" hidden>
@@ -1104,6 +1401,7 @@
       <select id="filterGenre" class="mono"><option value="all">All genres</option></select>
       <select id="filterDirector" class="mono"><option value="all">All directors</option></select>
       <button type="button" class="btn" id="clearFilters" style="display:none;">Clear filters</button>
+    </div>
     </div>
     <div class="color-bar" id="colorBar" style="display:none;">
       <div class="color-swatches" id="colorSwatches"></div>
@@ -1144,6 +1442,7 @@
   <div class="movie-view" id="movieView">
     <div class="mv-backdrop" id="mvBackdrop"></div>
     <div class="mv-tint" id="mvTint"></div>
+    <div class="mv-hero" id="mvHero"><img id="mvHeroImg" alt=""></div>
     <div class="mv-header">
       <div>
         <h2 class="mv-title" id="mvTitle"></h2>
@@ -1151,12 +1450,12 @@
         <div class="mv-actors mono" id="mvActors" style="display:none;"></div>
       </div>
       <div class="mv-controls">
-        <button class="lb-btn" id="mvCopyLink" aria-label="Copy link to this movie" title="Copy link to this movie">&#128279;</button>
-        <button class="lb-btn" id="mvMusicToggle" aria-label="Soundtrack" title="Soundtrack">&#127925;</button>
+        <button class="lb-btn" id="mvCopyLink" aria-label="Copy link to this movie" title="Copy link to this movie"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg></button>
+        <button class="lb-btn" id="mvMusicToggle" aria-label="Soundtrack" title="Soundtrack"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg></button>
         <button class="lb-btn" id="mvAddFrames" aria-label="Add more frames" title="Add more frames">&#43;</button>
         <button class="lb-btn" id="mvEditInfo" aria-label="Edit movie info" title="Edit movie info">&#9998;</button>
         <button class="lb-btn" id="mvSelectToggle" aria-label="Select multiple stills" title="Select multiple stills">&#9745;</button>
-        <button class="lb-btn" id="mvRemoveMovie" aria-label="Remove this movie" title="Remove this movie">&#128465;</button>
+        <button class="lb-btn" id="mvRemoveMovie" aria-label="Remove this movie" title="Remove this movie"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13"/></svg></button>
         <button class="lb-btn" id="mvClose" aria-label="Close">&times;</button>
       </div>
     </div>
@@ -1243,6 +1542,7 @@
       <div class="form-msg" id="mvEditMsg"></div>
     </form>
     <div class="mv-grid" id="mvGrid"></div>
+    <button type="button" class="mv-next" id="mvNext" style="display:none;"></button>
   </div>
 
   <div class="stats-modal" id="statsModal">
@@ -1337,7 +1637,6 @@
     for(let i=0;i<80;i++) html += '<span></span>';
     el.innerHTML = html;
   }
-  buildSprockets(document.getElementById('sprocketsTop'));
   buildSprockets(document.getElementById('sprocketsBottom'));
 
   const grid = document.getElementById('grid');
@@ -1511,55 +1810,59 @@
     noMatch.style.display = 'none';
     grid.style.display = 'block';
 
-    filteredGroups.forEach((g, i) => {
+    layRows(grid, filteredGroups.map(g => ({ g, frame: g.cover })), ({ g }, perRow) => {
       const card = document.createElement('div');
       card.className = 'card';
-      card.style.animationDelay = `${Math.min(i, 16) * 35}ms`;
+      card.dataset.key = g.key;
+      card.coverFrame = g.cover;
       card.tabIndex = 0;
       card.setAttribute('role','button');
       card.setAttribute('aria-label', `Open ${g.title}, ${g.framesList.length} frames`);
 
-      const shotLabel = `${g.framesList.length} SHOT${g.framesList.length===1?'':'S'}`;
-      const tagChips = [
-        g.director ? `<span class="tag-chip director">${escapeHtml(g.director)}</span>` : '',
-        ...g.genres.map(gg => `<span class="tag-chip genre">${escapeHtml(gg)}</span>`)
-      ].join('');
+      const credit = [g.director, g.genres.join(', ')].filter(Boolean).join(' · ');
 
       card.innerHTML = `
-        <span class="frame-no mono">${shotLabel}</span>
         <button class="remove-btn" aria-label="Remove this movie" data-key="${escapeHtml(g.key)}">&times;</button>
-        <img src="${escapeHtml(frameThumbSrc(g.cover))}" alt="${escapeHtml(g.title)}" loading="lazy"
-             style="${framePlaceholder(g.cover)}${frameRatio(g.cover)}"
-             onerror="this.style.display='none'; this.insertAdjacentHTML('afterend','<div class=&quot;broken&quot;>Frame unavailable</div>');">
+        <div class="card-media">
+          <img ${pictureAttrs(g.cover, perRow)} alt="${escapeHtml(g.title)}" loading="lazy"
+               style="${framePlaceholder(g.cover)}${frameRatio(g.cover)}"
+               onerror="this.style.display='none'; this.insertAdjacentHTML('afterend','<div class=&quot;broken&quot;>Frame unavailable</div>');">
+        </div>
         <div class="meta">
-          <p class="title">${escapeHtml(g.title)}${g.year ? ` <span class="year mono">(${escapeHtml(g.year)})</span>` : ''}</p>
-          ${tagChips ? `<div class="tags">${tagChips}</div>` : ''}
+          <div>
+            <p class="title">${escapeHtml(g.title)}${g.year ? ` <span class="year mono">${escapeHtml(g.year)}</span>` : ''}</p>
+            ${credit ? `<p class="credit">${escapeHtml(credit)}</p>` : ''}
+          </div>
+          <span class="frame-no mono">${g.framesList.length} shot${g.framesList.length === 1 ? '' : 's'}</span>
         </div>
       `;
 
+      makeCardPlay(card, g);
+      rise(card, g.key);
       card.addEventListener('click', (e) => {
         if(e.target.closest('.remove-btn')) return;
-        openMovieView(g.key);
+        openFilmFrom(card.querySelector('.card-media'), g.key);
       });
       card.addEventListener('keydown', (e) => {
         if(e.key === 'Enter' || e.key === ' '){
           e.preventDefault();
-          openMovieView(g.key);
+          openFilmFrom(card.querySelector('.card-media'), g.key);
         }
       });
       card.querySelector('.remove-btn').addEventListener('click', (e) => {
         e.stopPropagation();
         removeMovie(g.key, g.title, g.framesList.length);
       });
-
-      grid.appendChild(card);
-    });
+      return card;
+    }, [1]);
   }
 
   filterGenreSel.addEventListener('change', () => { currentFilters.genre = filterGenreSel.value; render(); });
   filterDirectorSel.addEventListener('change', () => { currentFilters.director = filterDirectorSel.value; render(); });
   clearFiltersBtn.addEventListener('click', () => {
-    currentFilters = { genre: 'all', director: 'all' };
+    // populateFilters() reads the menus back, so they are what has to be reset.
+    filterGenreSel.value = 'all';
+    filterDirectorSel.value = 'all';
     render();
   });
 
@@ -1961,6 +2264,10 @@
       'width', 'height', 'color_r', 'color_g', 'color_b'
     ].join(',');
 
+    // All three leave at once. In a queue, the grid waited for the soundtracks,
+    // which it does not even show.
+    const coversReady = loadCovers();
+    const tracksReady = loadSoundtracks();
     const { data, error } = await sb.from('frames')
       .select(FRAME_COLUMNS)
       .order('added_at', { ascending: true });
@@ -1969,10 +2276,570 @@
     // Set even on failure: the loading message must not outlive the attempt.
     framesLoaded = true;
 
-    await loadCovers();
-    await loadSoundtracks();
+    await coversReady;
     render();
+    startHero();
+    startReel();
     openFromUrl();
+
+    // A film opened before its track arrived gets its music bar filled in now.
+    await tracksReady;
+    if(movieView.classList.contains('open')){
+      const g = getMovieGroups().find(x => x.key === currentMovieViewKey);
+      if(g) renderMusicBar(g);
+    }
+  }
+
+  // ---------- motion ----------
+  const calmMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const canHover = matchMedia('(hover: hover)').matches;
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  const ambient = document.getElementById('ambient');
+  const mvHeroImg = document.getElementById('mvHeroImg');
+  const mvNext = document.getElementById('mvNext');
+
+  function withTransition(change){
+    if(!document.startViewTransition || calmMotion.matches){ change(); return null; }
+    // The change itself must never wait on the animation: if the browser is not
+    // drawing, it goes through anyway, without the motion.
+    let done = false;
+    const once = () => { if(!done){ done = true; change(); } };
+    const vt = document.startViewTransition(once);
+    vt.ready.catch(() => {}); // a skipped transition is not an error
+    setTimeout(() => { if(!done){ vt.skipTransition(); once(); } }, 400);
+    return vt;
+  }
+
+  // Grows one picture into another: the browser moves whatever carries the
+  // name before the change to whatever carries it after.
+  function morph(from, change, findTarget){
+    if(from) from.style.viewTransitionName = 'film-cover';
+    let to = null;
+    const vt = withTransition(() => {
+      if(from) from.style.viewTransitionName = '';
+      change();
+      to = findTarget();
+      if(to) to.style.viewTransitionName = 'film-cover';
+    });
+    const clear = () => { if(from) from.style.viewTransitionName = ''; if(to) to.style.viewTransitionName = ''; };
+    if(vt) vt.finished.then(clear, clear); else clear();
+  }
+
+  const onView = (el) => {
+    const b = el.getBoundingClientRect();
+    return b.bottom > 40 && b.top < innerHeight - 40;
+  };
+
+  function openFilmFrom(from, key){
+    const shown = from && !from.classList.contains('reel-frame') && from.querySelector('img');
+    morph(from, () => {
+      openMovieView(key);
+      movieView.scrollTop = 0;
+      // The full picture is still on its way; the one already on screen is not.
+      if(shown && shown.currentSrc && !mvHeroImg.complete) holdHeroPicture(shown.currentSrc);
+    }, () => document.getElementById('mvHero'));
+  }
+
+  function closeFilm(){
+    const hero = document.getElementById('mvHero');
+    const key = currentMovieViewKey;
+    const leaving = onView(hero);
+    morph(leaving ? hero : null, () => {
+      movieView.classList.remove('open');
+      unlockBodyScroll(); // now, so the card is measured where it will be seen
+    }, () => {
+      const card = [...grid.querySelectorAll('.card')].find(c => c.dataset.key === key);
+      return leaving && card && onView(card) ? card.querySelector('.card-media') : null;
+    });
+  }
+
+  // Shows a picture we already have until the large one is ready.
+  function holdHeroPicture(src){
+    const full = mvHeroImg.src;
+    const loader = new Image();
+    loader.onload = () => { if(mvHeroImg.dataset.full === full) mvHeroImg.src = full; };
+    mvHeroImg.dataset.full = full;
+    mvHeroImg.src = src;
+    loader.src = full;
+  }
+
+  // The film's first screen, and the way on to the next one at the bottom.
+  function dressMovieView(g){
+    mvHeroImg.src = frameImgSrc(g.cover);
+    mvHeroImg.dataset.full = '';
+    mvHeroImg.parentNode.style.backgroundColor = g.cover.color ? `rgb(${g.cover.color.r},${g.cover.color.g},${g.cover.color.b})` : '';
+    mvHeroImg.style.transform = '';
+    mvHeroImg.parentNode.onclick = () => openLightbox(g.key, g.cover.id);
+    mvTitle.classList.toggle('long', g.title.length > 16);
+    mvTitle.style.setProperty('--longest', Math.max(...g.title.split(/\s+/).map(w => w.length)));
+
+    const line = sortGroups(getMovieGroups().filter(matchesFilterGroup));
+    const at = line.findIndex(x => x.key === g.key);
+    const next = line.length > 1 ? line[(at + 1) % line.length] : null;
+    mvNext.style.display = next ? 'block' : 'none';
+    if(!next) return;
+    mvNext.innerHTML = `<img src="${escapeHtml(frameImgSrc(next.cover))}" alt="" loading="lazy" style="${framePlaceholder(next.cover)}">` +
+      `<span><small>Next film</small>${escapeHtml(next.title)}</span>`;
+    mvNext.onclick = () => openFilmFrom(mvNext, next.key);
+  }
+
+  // ---------- frames in rows ----------
+  // Every frame in a row gets width in proportion to its own shape, so they all
+  // come out the same height and none of them has to be cropped.
+  const wideScreen = matchMedia('(min-width:1100px)');
+  const phoneScreen = matchMedia('(max-width:679px)');
+
+  function layRows(host, items, build, phonePattern){
+    const pattern = phoneScreen.matches ? phonePattern : wideScreen.matches ? [2, 3, 1, 3] : [2, 1, 2];
+    for(let i = 0, r = 0; i < items.length; r++){
+      const shape = f => (f.width && f.height) ? f.width / f.height : 16 / 9;
+      let n = pattern[r % pattern.length];
+      // Alone on a wide screen, a 16:9 frame would be taller than the window.
+      if(n === 1 && wideScreen.matches && shape(items[i].frame) < 2.1) n = 2;
+      const row = document.createElement('div');
+      row.className = 'frame-row';
+      items.slice(i, i + n).forEach((item, k, all) => {
+        const el = build(item, all.length);
+        el.style.flex = `${shape(item.frame)} 1 0`;
+        el.style.setProperty('--n', k);
+        row.appendChild(el);
+      });
+      host.appendChild(row);
+      i += n;
+    }
+  }
+
+  // Thumbnails are 520px wide: right for a third of a laptop, soft across half.
+  function pictureAttrs(f, perRow){
+    const small = escapeHtml(frameThumbSrc(f));
+    if(saveData || !f.thumbUrl || !f.width || (phoneScreen.matches && perRow > 1)) return `src="${small}"`;
+    return `src="${small}" srcset="${small} 520w, ${escapeHtml(frameImgSrc(f))} ${f.width}w" sizes="${Math.round(100 / perRow)}vw"`;
+  }
+
+  const risen = new Set(); // a frame stands up once, not on every keystroke in the search box
+  const riser = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(en => {
+    if(!en.isIntersecting) return;
+    riser.unobserve(en.target);
+    en.target.classList.add('in');
+    setTimeout(() => en.target.classList.remove('reveal', 'in'), 1500);
+  }), { rootMargin: '0px 0px -6% 0px' }) : null;
+
+  function rise(el, id){
+    if(!riser || calmMotion.matches || risen.has(id)) return;
+    risen.add(id);
+    el.classList.add('reveal');
+    riser.observe(el);
+  }
+
+  [wideScreen, phoneScreen].forEach(q => q.addEventListener('change', () => {
+    if(!framesLoaded) return;
+    if(grid.style.display !== 'none') render();
+    const g = movieView.classList.contains('open') && getMovieGroups().find(x => x.key === currentMovieViewKey);
+    if(g) renderMovieView(g);
+  }));
+
+  // ---------- the colour of the room ----------
+  let heroGlow = null, glowTimer = null;
+  function setGlow(f){
+    if(!f || !f.color) return;
+    const c = stylizeMood(f.color);
+    ambient.style.setProperty('--glow', `rgb(${Math.round(c.r)},${Math.round(c.g)},${Math.round(c.b)})`);
+  }
+  // Whichever film is in the middle of the window lights the page.
+  function glowFromScroll(){
+    glowTimer = null;
+    if(movieView.classList.contains('open')) return;
+    if(scrollY < innerHeight * 0.45){ setGlow(heroGlow); return; }
+    let best = null, least = Infinity;
+    for(const card of grid.querySelectorAll('.card')){
+      const b = card.getBoundingClientRect();
+      const away = Math.abs(b.top + b.height / 2 - innerHeight / 2);
+      if(away < least){ least = away; best = card; }
+    }
+    if(best) setGlow(best.coverFrame);
+  }
+  addEventListener('scroll', () => { if(!glowTimer) glowTimer = setTimeout(glowFromScroll, 160); }, { passive: true });
+
+  // ---------- cards that play ----------
+  // Up to eight stills spread evenly through the film, the cover first.
+  function pickStills(g, max){
+    const rest = g.framesList.filter(f => f.id !== g.cover.id);
+    const n = Math.min(max - 1, rest.length);
+    return [g.cover, ...Array.from({ length: n }, (_, i) => rest[Math.floor(i * rest.length / n)])];
+  }
+
+  // With a mouse, moving across a card leafs through the film. On a phone
+  // there is nothing to hover, so the card in the middle of the screen plays.
+  const cardPlayers = new WeakMap();
+  const centreWatcher = (canHover || !('IntersectionObserver' in window)) ? null :
+    new IntersectionObserver(entries => entries.forEach(en => {
+      const p = cardPlayers.get(en.target);
+      if(p) (en.isIntersecting ? p.play() : p.stop());
+    }), { rootMargin:'-46% 0px -46% 0px' });
+
+  function makeCardPlay(card, g){
+    const stills = pickStills(g, canHover ? 8 : 5);
+    if(stills.length < 2 || calmMotion.matches) return;
+    const media = card.querySelector('.card-media');
+    let layers = null, ticks = null, at = 0, timer = null;
+
+    // Nothing is downloaded until the card is actually being looked at.
+    function build(){
+      if(layers) return;
+      const large = canHover && !saveData && media.clientWidth * devicePixelRatio > 900;
+      ticks = document.createElement('div');
+      ticks.className = 'card-ticks';
+      ticks.innerHTML = stills.map(() => '<i></i>').join('');
+      layers = stills.map((f, i) => {
+        if(i === 0) return null; // the cover itself
+        const img = new Image();
+        img.className = 'card-still';
+        img.alt = '';
+        img.src = large ? frameImgSrc(f) : frameThumbSrc(f);
+        media.appendChild(img);
+        return img;
+      });
+      card.appendChild(ticks);
+    }
+    function show(i){
+      const layer = layers[i];
+      if(layer && !(layer.complete && layer.naturalWidth)) return; // keep the last one until this is ready
+      at = i;
+      layers.forEach((l, j) => { if(l) l.classList.toggle('show', j === i); });
+      [...ticks.children].forEach((el, j) => el.classList.toggle('on', j === i));
+      if(card.classList.contains('playing')) setGlow(stills[i]);
+    }
+    function stop(){
+      clearInterval(timer); timer = null;
+      card.classList.remove('playing');
+      if(layers) show(0);
+    }
+    function play(){
+      if(timer) return;
+      build(); card.classList.add('playing'); show(0);
+      timer = setInterval(() => show((at + 1) % stills.length), 1300);
+    }
+
+    if(canHover){
+      card.addEventListener('pointerenter', () => { build(); card.classList.add('playing'); show(0); });
+      card.addEventListener('pointermove', (e) => {
+        const box = media.getBoundingClientRect();
+        const i = Math.floor((e.clientX - box.left) / box.width * stills.length);
+        show(Math.max(0, Math.min(stills.length - 1, i)));
+      });
+      card.addEventListener('pointerleave', stop);
+    } else if(centreWatcher){
+      cardPlayers.set(card, { play, stop });
+      centreWatcher.observe(card);
+    }
+  }
+
+  // ---------- hero ----------
+  // One frame burns through into the next, the way film does when it stops in
+  // the gate. Drawn on the graphics card; without one, the frames cross-fade.
+  const BURN_VERT = `#version 300 es
+  in vec2 p; out vec2 v;
+  void main(){ v = vec2(p.x * .5 + .5, .5 - p.y * .5); gl_Position = vec4(p, 0., 1.); }`;
+  const BURN_FRAG = `#version 300 es
+  precision highp float;
+  in vec2 v; out vec4 o;
+  uniform sampler2D A, B;
+  uniform vec2 R, SA, SB, M, C, D;   // screen, picture sizes, pointer, burn centre, pan directions
+  uniform vec3 T;                    // clock, age of A, age of B
+  uniform float P;                   // how far the burn has got
+  // Whole-number arithmetic: the usual sine trick comes out in visible squares
+  // once a driver rearranges the sum inside it.
+  float hash(vec2 p){
+    uvec2 q = uvec2(ivec2(p)) * uvec2(1597334673u, 3812015801u);
+    return float((q.x ^ q.y) * 1597334673u) / 4294967295.;
+  }
+  float noise(vec2 p){
+    vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+    return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+  }
+  float fbm(vec2 p){ float s = 0., a = .5; for(int i = 0; i < 5; i++){ s += a * noise(p); p = mat2(.8, .6, -.6, .8) * p * 2.03 + 7.1; a *= .5; } return s; }
+  vec3 shot(sampler2D tex, vec2 uv, vec2 size, float age, float dir){
+    float rs = R.x / R.y, rp = size.x / size.y;
+    vec2 k = rs > rp ? vec2(1., rp / rs) : vec2(rs / rp, 1.);
+    // A wide frame on a tall phone shows a third of itself, so the camera pans.
+    vec2 aim = vec2(.5 + dir * (smoothstep(0., 1., age) - .5) * .8, .38);
+    vec2 q = (uv - .5) / (1.05 + .07 * age) * k + .5 + (1. - k) * (aim - .5);
+    // A blurred copy of the frame stands in for its depth: the dark and the
+    // light parts slide by different amounts, and a still picture gains air.
+    float depth = dot(textureLod(tex, q, 5.).rgb, vec3(.3, .59, .11));
+    q += M * (depth - .35) * .045;
+    return texture(tex, clamp(q, .001, .999)).rgb;
+  }
+  void main(){
+    vec3 c;
+    if(P >= 1.) c = shot(B, v, SB, T.z, D.y);
+    else {
+      vec2 wide = vec2(R.x / R.y, 1.), s = v * wide * 2.4 + C * 9.;
+      float grain = fbm(s + fbm(s * 1.7) * .9);
+      float far = distance(v * wide, C * wide) / length(wide);
+      float ahead = far * .8 + grain * .62 - (P * 1.62 - .14);     // below zero: already burnt through
+      float rim = exp(-pow(ahead / .022, 2.)), glow = exp(-pow(ahead / .085, 2.));
+      vec2 warp = v + (grain - .5) * glow * .09;
+      vec3 old = shot(A, warp, SA, T.y, D.x) * (1. - .8 * smoothstep(.13, .015, ahead));
+      c = mix(shot(B, warp, SB, T.z, D.y), old, smoothstep(-.012, .012, ahead));
+      float lit = smoothstep(0., .12, P) * smoothstep(1., .8, P);
+      c += (vec3(1., .30, .05) * glow * .75 + vec3(1., .86, .58) * rim * 1.1) * lit;
+    }
+    c += (hash(v * R + fract(T.x) * 91.) - .5) * .05;
+    o = vec4(c, 1.);
+  }`;
+
+  function makeBurner(stage){
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false });
+    if(!gl) return null;
+    const prog = gl.createProgram();
+    for(const [type, src] of [[gl.VERTEX_SHADER, BURN_VERT], [gl.FRAGMENT_SHADER, BURN_FRAG]]){
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      gl.attachShader(prog, sh);
+    }
+    gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const p = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(p);
+    gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
+    const at = {};
+    ['A', 'B', 'R', 'SA', 'SB', 'M', 'C', 'D', 'T', 'P'].forEach(n => { at[n] = gl.getUniformLocation(prog, n); });
+    gl.uniform1i(at.A, 0);
+    gl.uniform1i(at.B, 1);
+
+    function texture(img){
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      if(img) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([7, 7, 8, 255]));
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      return tex;
+    }
+    const BURN_MS = 1900, LIFE_MS = 9500;
+    let a = { tex: texture(null), w: 1, h: 1, born: 0, dir: 1 }, b = a;
+    let started = -1e9, centre = [0.5, 0.5], flip = 1;
+    const aim = [0, 0], eye = [0, 0];
+
+    stage.appendChild(canvas);
+    return {
+      canvas, gl, aim,
+      show(img, from){
+        const tex = texture(img); // throws if the picture may not be read; the caller falls back
+        if(a !== b) gl.deleteTexture(a.tex);
+        a = b;
+        flip = -flip;
+        b = { tex, w: img.naturalWidth, h: img.naturalHeight, born: performance.now(), dir: flip };
+        started = performance.now();
+        centre = from;
+      },
+      burning: () => performance.now() - started < BURN_MS,
+      draw(now){
+        const scale = Math.min(devicePixelRatio, 1.5);
+        const w = Math.round(stage.clientWidth * scale), h = Math.round(stage.clientHeight * scale);
+        if(canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+        // Without a pointer the view sways a little by itself.
+        const sway = canHover ? 0.25 : 0.8;
+        eye[0] += (aim[0] + Math.sin(now / 2600) * sway - eye[0]) * 0.06;
+        eye[1] += (aim[1] + Math.cos(now / 3300) * sway * 0.5 - eye[1]) * 0.06;
+        const x = Math.min(1, (now - started) / BURN_MS);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, a.tex);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, b.tex);
+        gl.uniform2f(at.R, w, h);
+        gl.uniform2f(at.SA, a.w, a.h);
+        gl.uniform2f(at.SB, b.w, b.h);
+        gl.uniform2f(at.M, eye[0], eye[1]);
+        gl.uniform2f(at.C, centre[0], centre[1]);
+        gl.uniform2f(at.D, a.dir, b.dir);
+        gl.uniform3f(at.T, now / 1000 % 1000, Math.min(1, (now - a.born) / LIFE_MS), Math.min(1, (now - b.born) / LIFE_MS));
+        gl.uniform1f(at.P, x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+    };
+  }
+
+  function shuffled(list){
+    const out = [...list];
+    for(let i = out.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  }
+
+  // Different films on every visit. One picture is fetched at a time, and only
+  // while the masthead is on screen.
+  let heroStarted = false;
+  function startHero(){
+    const hero = document.getElementById('hero');
+    const stage = document.getElementById('heroStage');
+    const caption = document.getElementById('heroCaption');
+    const films = shuffled(getMovieGroups().filter(g =>
+      g.cover.imageUrl && g.cover.width >= 1600 && g.cover.width / g.cover.height > 1.5));
+    if(heroStarted || !films.length) return;
+    heroStarted = true;
+    // Some covers are almost black. Not the one to open on.
+    const light = films.findIndex(({ cover: { color: c } }) => c && c.r * 0.3 + c.g * 0.59 + c.b * 0.11 > 48);
+    if(light > 0) films.unshift(films.splice(light, 1)[0]);
+
+    const HOLD_MS = 7000;
+    let burner = calmMotion.matches ? null : makeBurner(stage);
+    let n = 0, slide = null, onScreen = true, ready = null, timer = null;
+    const busy = () => !onScreen || document.hidden || movieView.classList.contains('open');
+
+    function fetchNext(){
+      const g = films[n++ % films.length];
+      ready = new Promise((done) => {
+        const img = new Image();
+        if(burner) img.crossOrigin = 'anonymous';
+        img.onload = () => done({ g, img });
+        img.onerror = () => done(null);
+        img.src = frameImgSrc(g.cover);
+      });
+      return ready;
+    }
+
+    function crossfade(img){
+      const old = slide;
+      slide = img;
+      img.className = 'hero-slide';
+      img.alt = '';
+      stage.appendChild(img);
+      img.getBoundingClientRect(); // so the fade starts from zero
+      img.classList.add('show');
+      if(old) setTimeout(() => old.remove(), 1600);
+    }
+
+    async function advance(from){
+      clearTimeout(timer);
+      const next = await (ready || fetchNext());
+      ready = null;
+      if(!next){ timer = setTimeout(tick, 3000); return; }
+      const { g, img } = next;
+      if(burner){
+        try{ burner.show(img, from || [Math.random(), Math.random() < 0.5 ? 0 : 1]); }
+        catch(err){ burner.canvas.remove(); burner = null; crossfade(img); }
+      } else crossfade(img);
+      heroGlow = g.cover;
+      glowFromScroll();
+      caption.classList.remove('show');
+      setTimeout(() => {
+        caption.innerHTML = `<b>${escapeHtml(g.title)}${g.year ? ` (${escapeHtml(g.year)})` : ''}</b>` +
+          (g.director ? `<br><span>${escapeHtml(g.director)}</span>` : '') + '<i></i>';
+        caption.onclick = () => openFilmFrom(null, g.key);
+        caption.classList.add('show');
+      }, 550);
+      if(calmMotion.matches || films.length < 2) return;
+      timer = setTimeout(tick, HOLD_MS + 550);
+      setTimeout(() => { if(!ready && !busy()) fetchNext(); }, 2500);
+    }
+    function tick(){ if(busy()) timer = setTimeout(tick, 1000); else advance(); }
+
+    // A click on the picture lights the next one from that very spot.
+    let resting = true;
+    hero.addEventListener('click', async (e) => {
+      if(e.target.closest('button, a, input, form') || !resting || films.length < 2) return;
+      resting = false;
+      const box = stage.getBoundingClientRect();
+      await advance([(e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height]);
+      setTimeout(() => { resting = true; }, 900);
+    });
+    if(canHover) hero.addEventListener('pointermove', (e) => {
+      if(!burner) return;
+      burner.aim[0] = (e.clientX / innerWidth - 0.5) * 2.4;
+      burner.aim[1] = (e.clientY / innerHeight - 0.5) * 1.6;
+    });
+
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; }).observe(hero);
+    }
+    let odd = false;
+    (function draw(now){
+      requestAnimationFrame(draw);
+      if(!burner || busy()) return;
+      odd = !odd;
+      if(!canHover && odd && !burner.burning()) return; // half the frames is plenty for a slow drift
+      stage.firstChild.style.transform = `translateY(${Math.max(0, scrollY) * 0.28}px)`;
+      burner.draw(now || performance.now());
+    })();
+    advance([0.5, 0.45]);
+  }
+
+  // ---------- the reel ----------
+  let reelStarted = false;
+  function startReel(){
+    const reel = document.getElementById('reel');
+    const track = document.getElementById('reelTrack');
+    if(reelStarted || !frames.length) return;
+    reelStarted = true;
+
+    // One frame from every film in turn, never the same strip twice.
+    const strip = [];
+    const films = shuffled(getMovieGroups());
+    for(let i = 0; strip.length < Math.min(24, frames.length); i++){
+      const g = films[i % films.length];
+      const f = g.framesList[Math.floor(Math.random() * g.framesList.length)];
+      if(strip.some(s => s.f.id === f.id)){ if(i > 200) break; continue; }
+      strip.push({ g, f });
+    }
+    const half = strip.map(({ g, f }, i) =>
+      `<button type="button" class="reel-frame" tabindex="-1" data-i="${i}" data-title="${escapeHtml(g.title)}" ` +
+      `style="${framePlaceholder(f)}${frameRatio(f)}"><img src="${escapeHtml(frameThumbSrc(f))}" alt="" draggable="false"></button>`).join('');
+    track.innerHTML = half + half;
+
+    let turn = 0, x = 0, speed = 0, lastY = scrollY, last = 0, onScreen = true, held = null, travelled = 0;
+    function measure(){
+      turn = track.children[strip.length].offsetLeft - track.children[0].offsetLeft;
+      track.style.setProperty('--pitch', `${turn / Math.round(turn / 22)}px`); // so the holes meet at the seam
+    }
+    measure();
+    addEventListener('resize', measure);
+
+    reel.addEventListener('pointerdown', (e) => { held = e.clientX; travelled = 0; });
+    addEventListener('pointermove', (e) => {
+      if(held === null) return;
+      const d = e.clientX - held;
+      held = e.clientX;
+      travelled += Math.abs(d);
+      x += d;
+      speed = d * 60;
+      if(travelled > 6) reel.classList.add('held');
+    });
+    const letGo = () => { held = null; reel.classList.remove('held'); };
+    addEventListener('pointerup', letGo);
+    addEventListener('pointercancel', letGo);
+    reel.addEventListener('click', (e) => {
+      const el = e.target.closest('.reel-frame');
+      if(!el || travelled > 6) return;
+      const { g, f } = strip[el.dataset.i];
+      openFilmFrom(el, g.key);
+      setTimeout(() => { if(currentMovieViewKey === g.key && movieView.classList.contains('open')) openLightbox(g.key, f.id); }, 750);
+    });
+
+    if('IntersectionObserver' in window) new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; }).observe(reel);
+    if(calmMotion.matches) return;
+    (function run(now = 0){
+      requestAnimationFrame(run);
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const pull = scrollY - lastY;
+      lastY = scrollY;
+      if(!onScreen || document.hidden || movieView.classList.contains('open')) return;
+      if(held === null){
+        speed += ((reel.matches(':hover') ? -8 : -38) - speed) * Math.min(1, dt * 2.6);
+        x += speed * dt - pull * 0.55;
+      }
+      x = ((x % turn) - turn) % turn;
+      track.style.transform = `translate3d(${x}px,0,0)`;
+    })();
   }
 
   // Restores a shared ?movie=...&frame=... link on first load.
@@ -2924,7 +3791,9 @@
     selectMode = false;
     selectedIds = new Set();
     mvBulkBar.classList.remove('show');
+    g.framesList.forEach(f => risen.delete(f.id));
     renderMovieView(g);
+    dressMovieView(g);
     movieView.classList.add('open');
     updateUrlForState();
 
@@ -2951,7 +3820,7 @@
   }
 
   function renderMovieView(g){
-    mvTitle.innerHTML = escapeHtml(g.title) + (g.year ? ` <span class="year mono">(${escapeHtml(g.year)})</span>` : '');
+    mvTitle.innerHTML = escapeHtml(g.title) + (g.year ? ` <span class="year mono">${escapeHtml(g.year)}</span>` : '');
     const chips = [
       g.director ? `<span class="tag-chip director">${escapeHtml(g.director)}</span>` : '',
       ...g.genres.map(gg => `<span class="tag-chip genre">${escapeHtml(gg)}</span>`)
@@ -2963,7 +3832,7 @@
     renderMusicBar(g);
 
     mvGrid.innerHTML = '';
-    g.framesList.forEach(f => {
+    layRows(mvGrid, g.framesList.map(f => ({ frame: f })), ({ frame: f }, perRow) => {
       const isCover = g.cover.id === f.id;
       const isSelected = selectedIds.has(f.id);
       const thumb = document.createElement('div');
@@ -2971,7 +3840,7 @@
       thumb.innerHTML = `
         ${isCover ? '<span class="mv-cover-badge">&#9733;</span>' : ''}
         ${selectMode ? `<div class="mv-thumb-check">${isSelected ? '&#10003;' : ''}</div>` : '<button class="mv-thumb-remove" aria-label="Remove this still">&times;</button>'}
-        <img src="${escapeHtml(frameThumbSrc(f))}" alt="${escapeHtml(g.title)}" loading="lazy"
+        <img ${pictureAttrs(f, perRow)} alt="${escapeHtml(g.title)}" loading="lazy"
              style="${framePlaceholder(f)}${frameRatio(f)}"
              onerror="this.style.display='none'; this.insertAdjacentHTML('afterend','<div class=&quot;broken&quot;>Frame unavailable</div>');">
       `;
@@ -2992,8 +3861,9 @@
           await removeStillFromMovieView(f.id);
         });
       }
-      mvGrid.appendChild(thumb);
-    });
+      rise(thumb, f.id);
+      return thumb;
+    }, [1, 2]);
   }
 
   function updateBulkBar(){
@@ -3016,7 +3886,21 @@
     renderMovieView(g);
   }
 
-  mvClose.addEventListener('click', () => movieView.classList.remove('open'));
+  mvClose.addEventListener('click', closeFilm);
+  // The first screen of a film is its picture, so what these buttons open lies
+  // below the fold; bring it up. They run after the handlers that open it.
+  const bringUp = (el) => { if(el.offsetParent) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+  setTimeout(() => {
+    mvMusicToggle.addEventListener('click', () => bringUp(mvMusicBar));
+    mvEditInfo.addEventListener('click', () => { if(isOwner) bringUp(mvEditForm); });
+    mvSelectToggle.addEventListener('click', () => {
+      if(selectMode && mvGrid.getBoundingClientRect().top > innerHeight * 0.5) mvGrid.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+  movieView.addEventListener('scroll', () => {
+    const y = movieView.scrollTop;
+    if(!calmMotion.matches && y < innerHeight) mvHeroImg.style.transform = `translateY(${y * 0.32}px) scale(${1 + y * 0.00012})`;
+  }, { passive: true });
   mvRemoveMovie.addEventListener('click', async () => {
     if(!currentMovieViewKey) return;
     const groups = getMovieGroups();
@@ -3741,7 +4625,7 @@
       return;
     }
     if(movieView.classList.contains('open')){
-      if(e.key === 'Escape') movieView.classList.remove('open');
+      if(e.key === 'Escape') closeFilm();
     }
   });
 
@@ -4017,7 +4901,7 @@
     document.body.style.right = '';
     document.body.style.width = '';
     delete document.body.dataset.scrollLocked;
-    window.scrollTo(0, scrollY);
+    window.scrollTo({ top: scrollY, behavior: 'instant' }); // the page's smooth scrolling would replay the whole way down
   }
   new MutationObserver(() => {
     if(movieView.classList.contains('open')){
