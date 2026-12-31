@@ -3,6 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  // The whole page waits for the list of frames, and the list used to wait for
+  // the library that asks for it. Asked for here, both travel at once. The key
+  // goes in the address: in a header it would cost a second round trip.
+  const SUPABASE_URL = 'https://aygykkkqepqaqebprcuj.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF5Z3lra2txZXBxYXFlYnByY3VqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcyNjcwNjcsImV4cCI6MjEwMjg0MzA2N30.mKTH7khP01utMTPjxAHGmohydhTryANxP2r3mipep0I';
+  // Named columns rather than *, because this one request is the heaviest
+  // part of a first visit — it has to finish before anything appears, and it
+  // grows with the collection. Three columns are left out: owner_id, which
+  // the page never reads, and the two storage paths, which are the tails of
+  // the URLs already being fetched and are rebuilt later.
+  const FRAME_COLUMNS = 'id,movie_title,year,director,genre,actors,note,added_at,image_type,image_url,thumb_url,width,height,color_r,color_g,color_b';
+  const early = {};
+  if(window.fetch) Object.entries({
+    frames: `frames?select=${FRAME_COLUMNS}&order=added_at.asc`,
+    covers: 'covers?select=movie_key,frame_id',
+    tracks: 'soundtracks?select=movie_key,track_url,track_path,title',
+  }).forEach(([name, path]) => {
+    early[name] = fetch(`${SUPABASE_URL}/rest/v1/${path}&apikey=${SUPABASE_ANON_KEY}`)
+      .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)));
+    early[name].catch(() => {}); // asked again through the library
+  });
+</script>
 <title>Framestill — a running log of frames</title>
 <meta name="description" content="A running log of frames worth freezing — pulled from movies, kept in one place.">
 <meta name="theme-color" content="#0e0f10">
@@ -33,7 +56,7 @@
      whole page died on it: no library meant no createClient, and every
      visitor got "Loading the reel" forever. A gallery should not be one
      third party's bad day away from showing nothing. -->
-<script src="vendor/supabase.js"></script>
+<link rel="preload" href="vendor/supabase.js" as="script">
 <style>
   :root{
     --bg:#0e0f10;
@@ -1605,6 +1628,8 @@
     </div>
   </div>
 
+<!-- Down here, so the page is drawn before it is run. -->
+<script src="vendor/supabase.js"></script>
 <script>
   // Catch anything that would otherwise fail silently and surface it visibly.
   const fatalBanner = document.getElementById('fatalBanner');
@@ -1620,8 +1645,6 @@
     showFatal('Unhandled error: ' + reason);
   });
 
-  const SUPABASE_URL = 'https://aygykkkqepqaqebprcuj.supabase.co';
-  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF5Z3lra2txZXBxYXFlYnByY3VqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcyNjcwNjcsImV4cCI6MjEwMjg0MzA2N30.mKTH7khP01utMTPjxAHGmohydhTryANxP2r3mipep0I';
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
   // The one account allowed to edit frames/movies/soundtracks — any other
@@ -1836,7 +1859,7 @@
       card.innerHTML = `
         <button class="remove-btn" aria-label="Remove this movie" data-key="${escapeHtml(g.key)}">&times;</button>
         <div class="card-media">
-          <img ${pictureAttrs(g.cover)} alt="${escapeHtml(g.title)}" loading="lazy"
+          <img ${pictureAttrs(g.cover)} alt="${escapeHtml(g.title)}" loading="lazy" fetchpriority="low"
                style="${framePlaceholder(g.cover)}${frameRatio(g.cover)}"
                onerror="this.style.display='none'; this.insertAdjacentHTML('afterend','<div class=&quot;broken&quot;>Frame unavailable</div>');">
         </div>
@@ -2210,14 +2233,23 @@
     };
   }
 
+  // The answer to the early request, once. If that failed, or has been used, the
+  // library asks.
+  async function answer(name, ask){
+    const sent = early[name];
+    early[name] = null;
+    if(sent){ try{ return { data: await sent, error: null }; } catch(err){ /* below */ } }
+    return ask();
+  }
+
   async function loadCovers(){
-    const { data, error } = await sb.from('covers').select('movie_key, frame_id');
+    const { data, error } = await answer('covers', () => sb.from('covers').select('movie_key, frame_id'));
     covers = {};
     if(!error){ (data || []).forEach(r => { covers[r.movie_key] = r.frame_id; }); }
   }
 
   async function loadSoundtracks(){
-    const { data, error } = await sb.from('soundtracks').select('movie_key, track_url, track_path, title');
+    const { data, error } = await answer('tracks', () => sb.from('soundtracks').select('movie_key, track_url, track_path, title'));
     soundtracks = {};
     if(!error){
       (data || []).forEach(r => {
@@ -2258,25 +2290,24 @@
   }
 
   async function loadFrames(){
-    // Named columns rather than *, because this one request is the heaviest
-    // part of a first visit — it has to finish before anything appears, and it
-    // grows with the collection. Three columns are left out: owner_id, which
-    // the page never reads, and the two storage paths, which are the tails of
-    // the URLs already being fetched and are rebuilt below.
-    const FRAME_COLUMNS = [
-      'id', 'movie_title', 'year', 'director', 'genre', 'actors', 'note',
-      'added_at', 'image_type', 'image_url', 'thumb_url',
-      'width', 'height', 'color_r', 'color_g', 'color_b'
-    ].join(',');
-
     // All three leave at once. In a queue, the grid waited for the soundtracks,
     // which it does not even show.
     const coversReady = loadCovers();
-    if(!burnerSoon) burnerSoon = calmMotion.matches ? Promise.resolve(null) : makeBurner(document.getElementById('heroStage')).catch(() => null);
+    if(!burnerSoon) burnerSoon = calmMotion.matches ? Promise.resolve(null) : pause(350).then(() => makeBurner(document.getElementById('heroStage'))).catch(() => null);
     const tracksReady = loadSoundtracks();
-    const { data, error } = await sb.from('frames')
+    const ask = (from) => sb.from('frames')
       .select(FRAME_COLUMNS)
-      .order('added_at', { ascending: true });
+      .order('added_at', { ascending: true })
+      .range(from, from + 999);
+    let { data, error } = await answer('frames', () => ask(0));
+    // The database hands over a thousand rows at most and says nothing about
+    // the rest. Past that, the newest films would simply have been missing.
+    while(!error && data && data.length && data.length % 1000 === 0){
+      const more = await ask(data.length);
+      if(more.error){ error = more.error; break; }
+      if(!more.data.length) break;
+      data = data.concat(more.data);
+    }
     frames = error ? [] : (data || []).map(rowToFrame);
     if(error) showFatal('Could not load frames: ' + error.message);
     // Set even on failure: the loading message must not outlive the attempt.
@@ -2308,6 +2339,7 @@
   const calmMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const canHover = matchMedia('(hover: hover)').matches;
   const saveData = !!(navigator.connection && navigator.connection.saveData);
+  const slowLine = saveData || /2g|3g/.test((navigator.connection && navigator.connection.effectiveType) || '');
   const ambient = document.getElementById('ambient');
   const mvHeroImg = document.getElementById('mvHeroImg');
   const mvNext = document.getElementById('mvNext');
@@ -2500,10 +2532,22 @@
   }
   const sharpQueue = [];
   let sharpTimer = null;
-  function sharpen(img, f){
+  // The large picture at the top has the line to itself first. Everything that
+  // can start out small, or is further down, waits for it, but not for ever.
+  let heroShown;
+  const firstPicture = new Promise(r => { heroShown = r; });
+  setTimeout(() => heroShown(), 7000);
+  let sharpAfter = 0;
+
+  async function sharpen(img, f){
     const full = frameImgSrc(f);
     if(saveData || !full || img.dataset.sharp || full === frameThumbSrc(f)) return;
     img.dataset.sharp = '1';
+    await firstPicture;
+    // In a line, not in a crowd: each starts a little after the one before.
+    const at = Math.max(performance.now(), sharpAfter);
+    sharpAfter = at + 60;
+    await pause(at - performance.now());
     const large = new Image();
     large.src = full;
     large.decode().then(() => {
@@ -2984,7 +3028,8 @@
     const caption = document.getElementById('heroCaption');
     const films = shuffled(getMovieGroups().filter(g =>
       g.cover.imageUrl && g.cover.width >= 1600 && g.cover.width / g.cover.height > 1.5));
-    if(heroStarted || !films.length) return;
+    if(heroStarted) return;
+    if(!films.length) return heroShown();
     heroStarted = true;
     // Some covers are almost black. Not the one to open on.
     const light = films.findIndex(({ cover: { color: c } }) => c && c.r * 0.3 + c.g * 0.59 + c.b * 0.11 > 48);
@@ -3009,7 +3054,7 @@
         const thin = [...films.slice(n % films.length), ...films].find(g => !small.has(g.key));
         const few = [0, 1, 2].some(i => !small.has(films[(n + i) % films.length].key));
         if(!owed && (burner.burning() || moving())){ await pause(120); continue; }
-        if(owed || (!few && ready.length < 2 && films.length > 2)){
+        if(owed || (!few && ready.length < (slowLine ? 1 : 2) && films.length > 2)){
           const g = owed || nextFilm();
           loading = { g, now: !!owed };
           owed = null;
@@ -3081,10 +3126,10 @@
       await img.decode();
       return { g, img };
     }
-    function crossfade(img){
+    function crossfade(img, sharper){
       const old = slide;
       slide = img;
-      img.className = old || calmMotion.matches ? 'hero-slide' : 'hero-slide first';
+      img.className = (old && !sharper) || calmMotion.matches ? 'hero-slide' : 'hero-slide first';
       img.alt = '';
       stage.prepend(img);
       if(old) stage.insertBefore(old, img);
@@ -3163,7 +3208,25 @@
       if(!burner || busy()) return;
       burner.draw(now || performance.now());
     })();
-    fade().then(takeOver);
+    // The very first one: its small copy at once, the full frame over it.
+    async function begin(){
+      const g = nextFilm(), quick = new Image();
+      quick.fetchPriority = 'high';
+      quick.src = frameThumbSrc(g.cover);
+      const little = quick.decode().then(() => true, () => false);
+      await Promise.race([little, pause(400)]);
+      let done = false;
+      const full = picture(g).then((p) => { done = true; return p; }, () => { done = true; return null; });
+      if(await little && !done){ crossfade(quick); announce(g); }
+      const sharp = await full;
+      if(sharp){
+        const seen = on;
+        crossfade(sharp.img, true);
+        if(!seen) announce(g);
+      }
+      heroShown();
+    }
+    begin().then(takeOver);
   }
 
   // ---------- the reel ----------
@@ -3185,8 +3248,16 @@
     }
     const half = strip.map(({ g, f }, i) =>
       `<button type="button" class="reel-frame" tabindex="-1" data-i="${i}" data-title="${escapeHtml(g.title)}" ` +
-      `style="${framePlaceholder(f)}${frameRatio(f)}"><img src="${escapeHtml(frameThumbSrc(f))}" alt="" draggable="false"></button>`).join('');
+      `style="${framePlaceholder(f)}${frameRatio(f)}"><img ${i < (canHover ? 9 : 4) ? '' : 'data-'}src="${escapeHtml(frameThumbSrc(f))}" alt="" draggable="false"></button>`).join('');
     track.innerHTML = half + half;
+    firstPicture.then(async () => { // a few at a time: all together they hold the page up
+      const later = [...track.querySelectorAll('img[data-src]')];
+      while(later.length){
+        while(moving() || changing) await pause(120);
+        later.splice(0, 3).forEach(img => { img.src = img.dataset.src; });
+        await pause(90);
+      }
+    });
 
     let turn = 0, run = null;
     function measure(){
@@ -3677,7 +3748,7 @@
             const baseId = makeId();
             const path = `${session.user.id}/${baseId}.jpg`;
             const { error: uploadError } = await sb.storage.from('frame-images')
-              .upload(path, u.blob, { contentType: 'image/jpeg' });
+              .upload(path, u.blob, { contentType: 'image/jpeg', cacheControl: '31536000' });
             if(!uploadError){
               const { data: pub } = sb.storage.from('frame-images').getPublicUrl(path);
 
@@ -3688,7 +3759,7 @@
               if(u.thumbBlob){
                 thumbPath = `${session.user.id}/${baseId}-t.jpg`;
                 const { error: thumbError } = await sb.storage.from('frame-images')
-                  .upload(thumbPath, u.thumbBlob, { contentType: 'image/jpeg' });
+                  .upload(thumbPath, u.thumbBlob, { contentType: 'image/jpeg', cacheControl: '31536000' });
                 if(thumbError){
                   thumbPath = null;
                 } else {
@@ -4291,7 +4362,7 @@
       thumb.innerHTML = `
         ${isCover ? '<span class="mv-cover-badge">&#9733;</span>' : ''}
         ${selectMode ? `<div class="mv-thumb-check">${isSelected ? '&#10003;' : ''}</div>` : '<button class="mv-thumb-remove" aria-label="Remove this still">&times;</button>'}
-        <img ${pictureAttrs(f)} alt="${escapeHtml(g.title)}" loading="lazy"
+        <img ${pictureAttrs(f)} alt="${escapeHtml(g.title)}" loading="lazy" fetchpriority="low"
              style="${framePlaceholder(f)}${frameRatio(f)}"
              onerror="this.style.display='none'; this.insertAdjacentHTML('afterend','<div class=&quot;broken&quot;>Frame unavailable</div>');">
       `;
