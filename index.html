@@ -795,6 +795,7 @@
     transition:opacity 1.3s ease;
     pointer-events:none;
   }
+  .mv-backdrop.baked{ filter:none; }
   .mv-backdrop.show{ opacity:1; }
   .mv-tint{
     position:fixed;
@@ -957,15 +958,16 @@
     letter-spacing:0.04em;
   }
   /* ---------- the page takes the colour of the film ---------- */
-  @property --glow{ syntax:'<color>'; inherits:true; initial-value:#33291b; }
-  .ambient{
-    position:fixed; inset:0; z-index:-1; pointer-events:none;
-    transition:--glow 1.5s ease;
+  .ambient{ position:fixed; inset:0; z-index:-1; pointer-events:none; background:var(--bg); }
+  .ambient i{
+    position:absolute; inset:0; opacity:0; will-change:opacity;
     background:
-      radial-gradient(ellipse 95% 65% at 50% -5%, color-mix(in srgb, var(--glow) 46%, transparent), transparent 72%),
-      radial-gradient(ellipse 75% 60% at 100% 105%, color-mix(in srgb, var(--glow) 34%, transparent), transparent 70%),
+      radial-gradient(ellipse 95% 65% at 50% -5%, color-mix(in srgb, var(--glow, #33291b) 46%, transparent), transparent 72%),
+      radial-gradient(ellipse 75% 60% at 100% 105%, color-mix(in srgb, var(--glow, #33291b) 34%, transparent), transparent 70%),
       var(--bg);
   }
+  .ambient i.on{ opacity:1; z-index:1; transition:opacity 1.3s ease; }
+  .ambient i.under{ opacity:1; z-index:0; }
 
   /* ---------- hero ---------- */
   :root{ --reel-h:148px; }
@@ -989,10 +991,20 @@
   .hero-stage::after{
     content:''; position:absolute; inset:0; z-index:1;
     background:
-      radial-gradient(ellipse 58% 78% at 8% 100%, rgba(7,7,8,0.62), rgba(7,7,8,0.44) 55%, transparent),
+      radial-gradient(ellipse 60% 84% at 10% 100%, rgba(7,7,8,0.70), rgba(7,7,8,0.54) 58%, transparent),
       linear-gradient(to top, rgba(7,7,8,0.90), rgba(7,7,8,0.62) 24%, rgba(7,7,8,0.44) 40%, transparent 66%),
       linear-gradient(to bottom, rgba(7,7,8,0.50), transparent 20%);
   }
+  /* Tied to the scroll by the browser itself, so the picture cannot lag behind
+     the page. Where that is not supported it simply scrolls along. */
+  @supports (animation-timeline:scroll()){
+    @media (prefers-reduced-motion: no-preference){
+      .hero-stage canvas{ animation:sink linear both; animation-timeline:scroll(root); animation-range:0 100vh; }
+      .movie-view{ scroll-timeline:--film block; }
+      .mv-hero img{ animation:sink linear both; animation-timeline:--film; animation-range:0 82vh; }
+    }
+  }
+  @keyframes sink{ to{ transform:translateY(24vh); } }
   .hero .brand{
     font-size:min(23.4vw, 58vh);
     line-height:0.78;
@@ -1002,7 +1014,6 @@
     white-space:nowrap;
     overflow:hidden;
     padding-top:0.06em;
-    filter:drop-shadow(0 0 24px rgba(0,0,0,0.5)); /* on the whole word: per letter, each would shade the one before it */
   }
   .hero .brand span{ display:block; animation:letterUp 1.1s cubic-bezier(.16,.9,.2,1) both; animation-delay:calc(var(--i) * 45ms + 150ms); }
   @keyframes letterUp{ from{ transform:translateY(105%); } to{ transform:none; } }
@@ -1104,7 +1115,7 @@
     transition:opacity .35s ease;
   }
   .card:hover{ transform:none; }
-  .card-media{ position:relative; overflow:hidden; background:#0a0a0b; border-radius:6px; }
+  .card-media{ position:relative; isolation:isolate; overflow:hidden; background:#0a0a0b; border-radius:6px; }
   .card-media > img:first-child{ transition:transform 1.1s cubic-bezier(.2,.7,.2,1); }
   .card .card-still{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .28s ease; background:none; }
   .card .card-still.show{ opacity:1; }
@@ -1112,14 +1123,14 @@
     position:absolute; inset:auto 0 0; z-index:2; pointer-events:none;
     display:flex; align-items:flex-end; justify-content:space-between; gap:14px;
     padding:clamp(48px, 15cqw, 150px) clamp(13px, 2.6cqw, 30px) clamp(12px, 2.2cqw, 26px);
-    background:linear-gradient(to top, rgba(4,4,5,0.90), rgba(4,4,5,0.62) 45%, rgba(4,4,5,0.34) 70%, transparent);
+    background:linear-gradient(to top, rgba(4,4,5,0.90), rgba(4,4,5,0.66) 48%, rgba(4,4,5,0.48) 72%, transparent);
     border-radius:0 0 6px 6px;
   }
   .card .meta > div{ min-width:0; }
   .card .title{
     font-family:'Bebas Neue', sans-serif; letter-spacing:0.015em;
     font-size:clamp(26px, 7.4cqw, 96px); line-height:0.92; margin:0;
-    text-wrap:balance; text-shadow:0 0 0.6em rgba(0,0,0,0.65);
+    text-wrap:balance;
   }
   .card .title .year{ font-size:max(11px, 0.3em); color:#c2bcb1; letter-spacing:0; vertical-align:0.18em; }
   .card .credit{
@@ -1143,7 +1154,7 @@
   }
 
   /* Frames stand up as they come into view. */
-  .reveal{ opacity:0; transform:perspective(1300px) translateY(70px) rotateX(-16deg) scale(0.95); transform-origin:50% 100%; }
+  .reveal{ opacity:0; transform:perspective(1300px) translateY(56px) rotateX(-10deg) scale(0.97); transform-origin:50% 100%; will-change:transform, opacity; }
   .reveal.in{ opacity:1; transform:none; transition:opacity .7s ease, transform 1s cubic-bezier(.16,.9,.2,1); transition-delay:calc(var(--n, 0) * 80ms); }
 
   /* ---------- a film ---------- */
@@ -1155,11 +1166,11 @@
   .mv-header > *{ pointer-events:auto; }
   /* Runs on past the header, so the shade has no edge where the frames begin. */
   .mv-header::before{ content:''; position:absolute; z-index:-1; inset:0 0 -140px; pointer-events:none;
-    background:linear-gradient(to top, transparent, rgba(5,5,6,0.72) 26%, rgba(5,5,6,0.56) 50%, transparent 86%); }
+    background:linear-gradient(to top, transparent, rgba(5,5,6,0.74) 26%, rgba(5,5,6,0.62) 52%, transparent 88%); }
   .mv-title{
     font-family:'Bebas Neue', sans-serif; font-weight:400; letter-spacing:0.005em;
     font-size:min(15vw, 210px); line-height:0.84; margin:0 0 16px -0.02em;
-    text-wrap:balance; text-shadow:0 0 0.35em rgba(0,0,0,0.6);
+    text-wrap:balance;
   }
   .mv-title.long{ font-size:min(9.5vw, 128px); line-height:0.9; }
   .mv-title .year{ font-size:max(14px, 0.14em); color:#d2ccc1; letter-spacing:0; vertical-align:0.3em; }
@@ -1191,8 +1202,15 @@
   @keyframes lbIn{ from{ opacity:0; transform:scale(0.94); } to{ opacity:1; transform:none; } }
 
   /* The clicked frame grows into the film's first screen, and shrinks back. */
-  ::view-transition-group(film-cover){ animation-duration:.62s; animation-timing-function:cubic-bezier(.3,.8,.2,1); }
-  ::view-transition-old(film-cover), ::view-transition-new(film-cover){ height:100%; object-fit:cover; }
+  ::view-transition-group(film-cover){ animation:none; transform-origin:0 0; } /* moved by planFlight() */
+  ::view-transition-group(film-words), ::view-transition-group(card-words){ animation:none; }
+  ::view-transition-old(card-words):only-child, ::view-transition-old(film-words):only-child{ animation:wordsOut .24s ease both; }
+  ::view-transition-new(card-words):only-child, ::view-transition-new(film-words):only-child{ animation:wordsIn .5s ease .3s both; }
+  ::view-transition-old(film-cover), ::view-transition-new(film-cover){ height:100%; object-fit:cover; mix-blend-mode:normal; }
+  ::view-transition-old(film-cover){ object-fit:fill; transform-origin:0 0; animation:wordsOut .3s ease .3s both; }
+  ::view-transition-new(film-cover){ animation:wordsIn .3s ease both; }
+  @keyframes wordsOut{ to{ opacity:0; } }
+  @keyframes wordsIn{ from{ opacity:0; } }
   ::view-transition-old(root), ::view-transition-new(root){ animation-duration:.45s; }
 
   body:not(.is-owner) .add-wrap{ padding-top:0; }
@@ -1201,7 +1219,7 @@
   @media (prefers-reduced-motion: reduce) and (min-width:680px){ .hero .brand{ transform:scale(0.42); } }
   @media (max-width:679px){
     :root{ --reel-h:112px; }
-    .hero-stage::after{ background:linear-gradient(to top, rgba(7,7,8,0.92), rgba(7,7,8,0.66) 26%, rgba(7,7,8,0.54) 40%, transparent 66%), linear-gradient(to bottom, rgba(7,7,8,0.50), transparent 20%); }
+    .hero-stage::after{ background:linear-gradient(to top, rgba(7,7,8,0.92), rgba(7,7,8,0.68) 26%, rgba(7,7,8,0.60) 42%, transparent 68%), linear-gradient(to bottom, rgba(7,7,8,0.50), transparent 20%); }
     header.hero{ padding:0 16px 16px; }
     .hero .brand{ font-size:24.4vw; }
     .hero-foot{ flex-direction:column; align-items:flex-start; gap:12px; margin-top:12px; }
@@ -1256,7 +1274,7 @@
   <div class="fatal-banner mono" id="fatalBanner"></div>
 
 
-  <div class="ambient" id="ambient" aria-hidden="true"></div>
+  <div class="ambient" id="ambient" aria-hidden="true"><i class="under"></i><i></i></div>
 
   <header class="hero" id="hero">
     <div class="hero-stage" id="heroStage" aria-hidden="true"></div>
@@ -1810,7 +1828,7 @@
     noMatch.style.display = 'none';
     grid.style.display = 'block';
 
-    layRows(grid, filteredGroups.map(g => ({ g, frame: g.cover })), ({ g }, perRow) => {
+    layRows(grid, filteredGroups.map(g => ({ g, frame: g.cover })), ({ g }) => {
       const card = document.createElement('div');
       card.className = 'card';
       card.dataset.key = g.key;
@@ -1824,7 +1842,7 @@
       card.innerHTML = `
         <button class="remove-btn" aria-label="Remove this movie" data-key="${escapeHtml(g.key)}">&times;</button>
         <div class="card-media">
-          <img ${pictureAttrs(g.cover, perRow)} alt="${escapeHtml(g.title)}" loading="lazy"
+          <img ${pictureAttrs(g.cover)} alt="${escapeHtml(g.title)}" loading="lazy"
                style="${framePlaceholder(g.cover)}${frameRatio(g.cover)}"
                onerror="this.style.display='none'; this.insertAdjacentHTML('afterend','<div class=&quot;broken&quot;>Frame unavailable</div>');">
         </div>
@@ -1837,8 +1855,10 @@
         </div>
       `;
 
+      keepSharp(card.querySelector('img'), g.cover);
       makeCardPlay(card, g);
       rise(card, g.key);
+      if(glowWatcher) glowWatcher.observe(card);
       card.addEventListener('click', (e) => {
         if(e.target.closest('.remove-btn')) return;
         openFilmFrom(card.querySelector('.card-media'), g.key);
@@ -2280,6 +2300,14 @@
     render();
     startHero();
     startReel();
+    // The first film to open used to pay for laying out this whole screen. Paid
+    // here instead, in a quiet moment.
+    setTimeout(() => {
+      if(movieView.classList.contains('open')) return;
+      movieView.style.cssText = 'display:block;visibility:hidden';
+      movieView.getBoundingClientRect();
+      movieView.style.cssText = '';
+    }, 2600);
     openFromUrl();
 
     // A film opened before its track arrived gets its music bar filled in now.
@@ -2312,16 +2340,64 @@
 
   // Grows one picture into another: the browser moves whatever carries the
   // name before the change to whatever carries it after.
+  // Left to itself it animates width and height, which means laying the page
+  // out again on every frame; moving, scaling and uncovering a finished picture
+  // looks the same and does not.
+  const FLIGHT = { duration: 680, easing: 'cubic-bezier(.4,.1,.1,1)', fill: 'both' };
+  const flyPart = (part, frames) => document.documentElement.animate(frames, { ...FLIGHT, pseudoElement: `::view-transition-${part}(film-cover)` });
+  // Where the whole picture lies on the page, cropped edges included.
+  function pictureIn(el, aspect){
+    const box = el.getBoundingClientRect(), img = el.querySelector('img');
+    const at = img ? getComputedStyle(img).objectPosition.split(' ').map(v => parseFloat(v) / 100) : [];
+    const width = Math.max(box.width, box.height * aspect), height = width / aspect;
+    const share = (v) => isFinite(v) ? v : 0.5;
+    return { box, width, left: box.left + (box.width - width) * share(at[0]), top: box.top + (box.height - height) * share(at[1]) };
+  }
+  // The picture stays one and the same: only its size, its place and how much of
+  // it is uncovered change, so nothing jumps between the two crops.
+  function planFlight(a, b){
+    const s = a.width / b.width;
+    const x = a.left - (b.left - b.box.left) * s, y = a.top - (b.top - b.box.top) * s;
+    const left = (a.box.left - x) / s, top = (a.box.top - y) / s, w = a.box.width / s, h = a.box.height / s;
+    const old = { transform: `translate(${left}px,${top}px) scale(${w / b.box.width},${h / b.box.height})` };
+    return { old: [old, old], group: [
+      { transform: `translate(${x}px,${y}px) scale(${s})`, clipPath: `inset(${top}px ${b.box.width - left - w}px ${b.box.height - top - h}px ${left}px)` },
+      { transform: `translate(${b.box.left}px,${b.box.top}px) scale(1)`, clipPath: 'inset(0px 0px 0px 0px)' }
+    ] };
+  }
+
   function morph(from, change, findTarget){
     if(from) from.style.viewTransitionName = 'film-cover';
-    let to = null;
+    const pic = from && from.querySelector('img');
+    let aspect = pic && pic.naturalWidth ? pic.naturalWidth / pic.naturalHeight : 0;
+    const start = from && aspect && pictureIn(from, aspect);
+    let to = null, flight = null;
+    // The words over the picture travel on a layer of their own. Without it they
+    // vanished at the start and snapped back in, shade and all, at the end.
+    const named = [];
+    const nameWords = () => {
+      named.splice(0).forEach(el => { el.style.viewTransitionName = ''; });
+      const card = (to || from) && (to || from).closest('.card');
+      const words = [
+        [movieView.classList.contains('open') && !card && movieView.querySelector('.mv-header'), 'film-words'],
+        [card && card.querySelector('.meta'), 'card-words'],
+      ];
+      words.forEach(([el, name]) => { if(el && onView(el)){ el.style.viewTransitionName = name; named.push(el); } });
+    };
+    nameWords();
     const vt = withTransition(() => {
       if(from) from.style.viewTransitionName = '';
       change();
       to = findTarget();
-      if(to) to.style.viewTransitionName = 'film-cover';
+      from = null;
+      nameWords();
+      if(to){ to.style.viewTransitionName = 'film-cover'; if(start) flight = planFlight(start, pictureIn(to, aspect)); }
     });
-    const clear = () => { if(from) from.style.viewTransitionName = ''; if(to) to.style.viewTransitionName = ''; };
+    if(vt) vt.ready.then(() => { if(flight){ flyPart('group', flight.group); flyPart('old', flight.old); } }, () => {});
+    const clear = () => {
+      if(to) to.style.viewTransitionName = '';
+      named.splice(0).forEach(el => { el.style.viewTransitionName = ''; });
+    };
     if(vt) vt.finished.then(clear, clear); else clear();
   }
 
@@ -2346,6 +2422,7 @@
     const leaving = onView(hero);
     morph(leaving ? hero : null, () => {
       movieView.classList.remove('open');
+      setTimeout(() => grid.querySelectorAll('.card').forEach(card => { const p = cardPlayers.get(card); if(p && p.centred) p.play(); }), 1100);
       unlockBodyScroll(); // now, so the card is measured where it will be seen
     }, () => {
       const card = [...grid.querySelectorAll('.card')].find(c => c.dataset.key === key);
@@ -2373,6 +2450,11 @@
     mvTitle.classList.toggle('long', g.title.length > 16);
     mvTitle.style.setProperty('--longest', Math.max(...g.title.split(/\s+/).map(w => w.length)));
 
+    mvNext.style.display = 'none';
+    setTimeout(() => { if(currentMovieViewKey === g.key) offerNext(g); }, 700); // far below; the opening goes first
+  }
+
+  function offerNext(g){
     const line = sortGroups(getMovieGroups().filter(matchesFilterGroup));
     const at = line.findIndex(x => x.key === g.key);
     const next = line.length > 1 ? line[(at + 1) % line.length] : null;
@@ -2389,17 +2471,22 @@
   const wideScreen = matchMedia('(min-width:1100px)');
   const phoneScreen = matchMedia('(max-width:679px)');
 
-  function layRows(host, items, build, phonePattern){
+  function layRows(host, items, build, phonePattern, firstRows = Infinity){
+    clearTimeout(host.later);
     const pattern = phoneScreen.matches ? phonePattern : wideScreen.matches ? [2, 3, 1, 3] : [2, 1, 2];
-    for(let i = 0, r = 0; i < items.length; r++){
+    let i = 0, r = 0;
+    (function lay(){
+    for(let laid = 0; i < items.length; r++, laid++){
+      if(laid === firstRows){ firstRows = 4; host.later = setTimeout(lay, r > firstRows ? 60 : 750); return; }
       const shape = f => (f.width && f.height) ? f.width / f.height : 16 / 9;
       let n = pattern[r % pattern.length];
-      // Alone on a wide screen, a 16:9 frame would be taller than the window.
-      if(n === 1 && wideScreen.matches && shape(items[i].frame) < 2.1) n = 2;
+      // Alone on a wide screen, a 16:9 frame would be taller than the window,
+      // and a small file would be stretched until it blurs.
+      if(n === 1 && wideScreen.matches && (shape(items[i].frame) < 2.1 || items[i].frame.width < 1600)) n = 2;
       const row = document.createElement('div');
       row.className = 'frame-row';
-      items.slice(i, i + n).forEach((item, k, all) => {
-        const el = build(item, all.length);
+      items.slice(i, i + n).forEach((item, k) => {
+        const el = build(item);
         el.style.flex = `${shape(item.frame)} 1 0`;
         el.style.setProperty('--n', k);
         row.appendChild(el);
@@ -2407,22 +2494,48 @@
       host.appendChild(row);
       i += n;
     }
+    })();
   }
 
-  // Thumbnails are 520px wide: right for a third of a laptop, soft across half.
-  function pictureAttrs(f, perRow){
-    const small = escapeHtml(frameThumbSrc(f));
-    if(saveData || !f.thumbUrl || !f.width || (phoneScreen.matches && perRow > 1)) return `src="${small}"`;
-    return `src="${small}" srcset="${small} 520w, ${escapeHtml(frameImgSrc(f))} ${f.width}w" sizes="${Math.round(100 / perRow)}vw"`;
+  // The small copies are 520px wide and pressed hard: fine for a first glance,
+  // soft at card size. So the small one shows at once and the full frame takes
+  // its place, already decoded, as the picture nears the window.
+  function pictureAttrs(f){
+    return `src="${escapeHtml(frameThumbSrc(f))}" decoding="async"`;
+  }
+  function sharpen(img, f){
+    const full = frameImgSrc(f);
+    if(saveData || !full || img.dataset.sharp || full === frameThumbSrc(f)) return;
+    img.dataset.sharp = '1';
+    const large = new Image();
+    large.src = full;
+    large.decode().then(() => { img.src = full; }, () => { img.dataset.sharp = ''; });
+  }
+  const sharpener = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(en => {
+    if(!en.isIntersecting) return;
+    sharpener.unobserve(en.target);
+    const need = en.target.getBoundingClientRect().width * devicePixelRatio;
+    if(need > 420) sharpen(en.target, en.target.still);
+  }), { rootMargin: '60% 0px 60% 0px' }) : null;
+  function keepSharp(img, f){
+    if(!img) return;
+    img.still = f;
+    if(sharpener) sharpener.observe(img);
   }
 
   const risen = new Set(); // a frame stands up once, not on every keystroke in the search box
   const riser = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(en => {
     if(!en.isIntersecting) return;
-    riser.unobserve(en.target);
-    en.target.classList.add('in');
-    setTimeout(() => en.target.classList.remove('reveal', 'in'), 1500);
-  }), { rootMargin: '0px 0px -6% 0px' }) : null;
+    const el = en.target, img = el.querySelector('img');
+    riser.unobserve(el);
+    const up = () => {
+      el.classList.add('in');
+      setTimeout(() => el.classList.remove('reveal', 'in'), 1500);
+    };
+    // Not before the picture is there, or an empty box makes the entrance; nor
+    // later than this, however slow the line.
+    Promise.race([img ? img.decode().catch(() => {}) : 0, new Promise(r => setTimeout(r, 700))]).then(up);
+  }), { rootMargin: '0px 0px -4% 0px' }) : null;
 
   function rise(el, id){
     if(!riser || calmMotion.matches || risen.has(id)) return;
@@ -2439,26 +2552,33 @@
   }));
 
   // ---------- the colour of the room ----------
-  let heroGlow = null, glowTimer = null;
+  // Two layers take turns: the new colour fades in over the old one. Fading a
+  // finished layer costs the browser nothing; repainting the page does.
+  let heroGlow = null, glowNow = '', glowNext = null, glowTimer = null;
   function setGlow(f){
     if(!f || !f.color) return;
     const c = stylizeMood(f.color);
-    ambient.style.setProperty('--glow', `rgb(${Math.round(c.r)},${Math.round(c.g)},${Math.round(c.b)})`);
+    glowNext = `rgb(${Math.round(c.r)},${Math.round(c.g)},${Math.round(c.b)})`;
+    if(!glowTimer) turnGlow();
+  }
+  function turnGlow(){
+    glowTimer = null;
+    if(!glowNext || glowNext === glowNow) return;
+    glowNow = glowNext;
+    const [a, b] = ambient.children;
+    const [under, over] = a.classList.contains('on') ? [a, b] : [b, a];
+    under.className = 'under';
+    over.className = '';
+    over.style.setProperty('--glow', glowNow);
+    over.getBoundingClientRect(); // so the fade starts from zero
+    over.className = 'on';
+    glowTimer = setTimeout(turnGlow, 1350);
   }
   // Whichever film is in the middle of the window lights the page.
-  function glowFromScroll(){
-    glowTimer = null;
-    if(movieView.classList.contains('open')) return;
-    if(scrollY < innerHeight * 0.45){ setGlow(heroGlow); return; }
-    let best = null, least = Infinity;
-    for(const card of grid.querySelectorAll('.card')){
-      const b = card.getBoundingClientRect();
-      const away = Math.abs(b.top + b.height / 2 - innerHeight / 2);
-      if(away < least){ least = away; best = card; }
-    }
-    if(best) setGlow(best.coverFrame);
-  }
-  addEventListener('scroll', () => { if(!glowTimer) glowTimer = setTimeout(glowFromScroll, 160); }, { passive: true });
+  let heroInView = true;
+  const glowWatcher = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(en => {
+    if(en.isIntersecting && !heroInView) setGlow(en.target.coverFrame);
+  }), { rootMargin: '-48% 0px -48% 0px' }) : null;
 
   // ---------- cards that play ----------
   // Up to eight stills spread evenly through the film, the cover first.
@@ -2474,19 +2594,22 @@
   const centreWatcher = (canHover || !('IntersectionObserver' in window)) ? null :
     new IntersectionObserver(entries => entries.forEach(en => {
       const p = cardPlayers.get(en.target);
-      if(p) (en.isIntersecting ? p.play() : p.stop());
+      if(!p) return;
+      clearTimeout(p.soon);
+      // Only a card someone has stopped at, not every one that flies past.
+      p.centred = en.isIntersecting;
+      if(en.isIntersecting) p.soon = setTimeout(p.play, 350); else p.stop();
     }), { rootMargin:'-46% 0px -46% 0px' });
 
   function makeCardPlay(card, g){
     const stills = pickStills(g, canHover ? 8 : 5);
     if(stills.length < 2 || calmMotion.matches) return;
     const media = card.querySelector('.card-media');
-    let layers = null, ticks = null, at = 0, timer = null;
+    let layers = null, ticks = null, at = 0, timer = null, tidy = null, height = 1;
 
     // Nothing is downloaded until the card is actually being looked at.
     function build(){
       if(layers) return;
-      const large = canHover && !saveData && media.clientWidth * devicePixelRatio > 900;
       ticks = document.createElement('div');
       ticks.className = 'card-ticks';
       ticks.innerHTML = stills.map(() => '<i></i>').join('');
@@ -2495,7 +2618,8 @@
         const img = new Image();
         img.className = 'card-still';
         img.alt = '';
-        img.src = large ? frameImgSrc(f) : frameThumbSrc(f);
+        img.src = frameThumbSrc(f);
+        if(canHover) setTimeout(() => { if(card.classList.contains('playing')) sharpen(img, f); }, 120); // not for a card merely passed over
         media.appendChild(img);
         return img;
       });
@@ -2504,8 +2628,26 @@
     function show(i){
       const layer = layers[i];
       if(layer && !(layer.complete && layer.naturalWidth)) return; // keep the last one until this is ready
+      if(i === at && ticks.children[i].classList.contains('on')) return;
       at = i;
-      layers.forEach((l, j) => { if(l) l.classList.toggle('show', j === i); });
+      const after = layers[(i + 1) % stills.length];
+      if(layer) sharpen(layer, stills[i]);
+      if(after) sharpen(after, stills[(i + 1) % stills.length]);
+      // It fades in over the last one, which stays whole underneath. Fading both
+      // at once let the cover shine through between any two stills.
+      clearTimeout(tidy);
+      const others = () => layers.forEach((l, j) => { if(l && j !== at) l.classList.remove('show'); });
+      if(layer){
+        if(layer.classList.contains('show')){
+          layer.style.transition = 'none';
+          layer.classList.remove('show');
+          layer.getBoundingClientRect();
+          layer.style.transition = '';
+        }
+        layer.style.zIndex = ++height;
+        layer.classList.add('show');
+        tidy = setTimeout(others, 320);
+      } else others();
       [...ticks.children].forEach((el, j) => el.classList.toggle('on', j === i));
       if(card.classList.contains('playing')) setGlow(stills[i]);
     }
@@ -2515,7 +2657,7 @@
       if(layers) show(0);
     }
     function play(){
-      if(timer) return;
+      if(timer || movieView.classList.contains('open')) return;
       build(); card.classList.add('playing'); show(0);
       timer = setInterval(() => show((at + 1) % stills.length), 1300);
     }
@@ -2528,10 +2670,9 @@
         show(Math.max(0, Math.min(stills.length - 1, i)));
       });
       card.addEventListener('pointerleave', stop);
-    } else if(centreWatcher){
-      cardPlayers.set(card, { play, stop });
-      centreWatcher.observe(card);
     }
+    cardPlayers.set(card, { play, stop });
+    if(!canHover && centreWatcher) centreWatcher.observe(card);
   }
 
   // ---------- hero ----------
@@ -2614,9 +2755,10 @@
     gl.uniform1i(at.B, 1);
 
     function texture(img){
+      gl.activeTexture(gl.TEXTURE2); // out of the way of the two being drawn
       const tex = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, tex);
-      if(img) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      if(img) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
       else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([7, 7, 8, 255]));
       gl.generateMipmap(gl.TEXTURE_2D);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
@@ -2628,28 +2770,31 @@
     let a = { tex: texture(null), w: 1, h: 1, born: 0, dir: 1 }, b = a;
     let started = -1e9, centre = [0.5, 0.5], flip = 1;
     const aim = [0, 0], eye = [0, 0];
+    let last = 0;
 
     stage.appendChild(canvas);
     return {
       canvas, gl, aim,
-      show(img, from){
-        const tex = texture(img); // throws if the picture may not be read; the caller falls back
+      load: (img, size) => ({ tex: texture(img), w: size.naturalWidth, h: size.naturalHeight }), // throws if the picture may not be read
+      show(shot, from){
         if(a !== b) gl.deleteTexture(a.tex);
         a = b;
         flip = -flip;
-        b = { tex, w: img.naturalWidth, h: img.naturalHeight, born: performance.now(), dir: flip };
+        b = { ...shot, born: performance.now(), dir: flip };
         started = performance.now();
         centre = from;
       },
-      burning: () => performance.now() - started < BURN_MS,
       draw(now){
-        const scale = Math.min(devicePixelRatio, 1.5);
+        const area = stage.clientWidth * stage.clientHeight;
+        const scale = Math.min(devicePixelRatio, 2, Math.sqrt(2.8e6 / area)); // sharp, within what a laptop can draw at full speed
         const w = Math.round(stage.clientWidth * scale), h = Math.round(stage.clientHeight * scale);
         if(canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
         // Without a pointer the view sways a little by itself.
         const sway = canHover ? 0.25 : 0.8;
-        eye[0] += (aim[0] + Math.sin(now / 2600) * sway - eye[0]) * 0.06;
-        eye[1] += (aim[1] + Math.cos(now / 3300) * sway * 0.5 - eye[1]) * 0.06;
+        const ease = 1 - Math.exp(-Math.min(100, now - last) / 260); // the same pace at 60 and at 120 frames a second
+        last = now;
+        eye[0] += (aim[0] + Math.sin(now / 2600) * sway - eye[0]) * ease;
+        eye[1] += (aim[1] + Math.cos(now / 3300) * sway * 0.5 - eye[1]) * ease;
         const x = Math.min(1, (now - started) / BURN_MS);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, a.tex);
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, b.tex);
@@ -2700,7 +2845,17 @@
       ready = new Promise((done) => {
         const img = new Image();
         if(burner) img.crossOrigin = 'anonymous';
-        img.onload = () => done({ g, img });
+        img.onload = async () => {
+          let shot = null;
+          if(burner){
+            try{
+              const ready = window.createImageBitmap ? await createImageBitmap(img) : img;
+              shot = burner.load(ready, img);
+              if(ready.close) ready.close();
+            } catch(err){ burner.canvas.remove(); burner = null; }
+          }
+          done({ g, img, shot });
+        };
         img.onerror = () => done(null);
         img.src = frameImgSrc(g.cover);
       });
@@ -2723,13 +2878,11 @@
       const next = await (ready || fetchNext());
       ready = null;
       if(!next){ timer = setTimeout(tick, 3000); return; }
-      const { g, img } = next;
-      if(burner){
-        try{ burner.show(img, from || [Math.random(), Math.random() < 0.5 ? 0 : 1]); }
-        catch(err){ burner.canvas.remove(); burner = null; crossfade(img); }
-      } else crossfade(img);
+      const { g, img, shot } = next;
+      if(burner && shot) burner.show(shot, from || [Math.random(), Math.random() < 0.5 ? 0 : 1]);
+      else crossfade(img);
       heroGlow = g.cover;
-      glowFromScroll();
+      if(heroInView) setGlow(heroGlow);
       caption.classList.remove('show');
       setTimeout(() => {
         caption.innerHTML = `<b>${escapeHtml(g.title)}${g.year ? ` (${escapeHtml(g.year)})` : ''}</b>` +
@@ -2759,15 +2912,16 @@
     });
 
     if('IntersectionObserver' in window){
-      new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; }).observe(hero);
+      new IntersectionObserver(([en]) => {
+        onScreen = en.isIntersecting;
+        const was = heroInView;
+        heroInView = en.intersectionRatio > 0.45;
+        if(heroInView && !was) setGlow(heroGlow);
+      }, { threshold: [0, 0.45] }).observe(hero);
     }
-    let odd = false;
     (function draw(now){
       requestAnimationFrame(draw);
       if(!burner || busy()) return;
-      odd = !odd;
-      if(!canHover && odd && !burner.burning()) return; // half the frames is plenty for a slow drift
-      stage.firstChild.style.transform = `translateY(${Math.max(0, scrollY) * 0.28}px)`;
       burner.draw(now || performance.now());
     })();
     advance([0.5, 0.45]);
@@ -2795,25 +2949,58 @@
       `style="${framePlaceholder(f)}${frameRatio(f)}"><img src="${escapeHtml(frameThumbSrc(f))}" alt="" draggable="false"></button>`).join('');
     track.innerHTML = half + half;
 
-    let turn = 0, x = 0, speed = 0, lastY = scrollY, last = 0, onScreen = true, held = null, travelled = 0;
+    let turn = 0, run = null;
     function measure(){
       turn = track.children[strip.length].offsetLeft - track.children[0].offsetLeft;
       track.style.setProperty('--pitch', `${turn / Math.round(turn / 22)}px`); // so the holes meet at the seam
+      if(calmMotion.matches || !track.animate) return;
+      // Handed to the browser whole, so it keeps running evenly while the page is busy.
+      const at = run ? run.effect.getComputedTiming().progress || 0 : 0;
+      if(run) run.cancel();
+      run = track.animate([{ transform: 'translate3d(0,0,0)' }, { transform: `translate3d(${-turn}px,0,0)` }],
+        { duration: turn / 38 * 1000, iterations: Infinity });
+      run.currentTime = (at + 1000) * run.effect.getTiming().duration; // far from zero: it can be pulled back too
     }
     measure();
-    addEventListener('resize', measure);
+    let width = innerWidth;
+    addEventListener('resize', () => { if(innerWidth !== width){ width = innerWidth; measure(); } });
 
-    reel.addEventListener('pointerdown', (e) => { held = e.clientX; travelled = 0; });
+    let pace = 1, wanted = 1, easing = false, lastY = scrollY, lastAt = 0, onScreen = true, held = null, travelled = 0;
+    const moveBy = (px) => { if(run) run.currentTime -= px / 38 * 1000; };
+    function settle(){
+      pace += (wanted - pace) * 0.09;
+      wanted += ((reel.matches(':hover') ? 0.25 : 1) - wanted) * 0.05;
+      if(run && held === null) run.updatePlaybackRate(pace);
+      if(Math.abs(pace - wanted) > 0.01 || Math.abs(wanted - 1) > 0.01) requestAnimationFrame(settle);
+      else easing = false;
+    }
+    const stir = () => { if(!easing){ easing = true; requestAnimationFrame(settle); } };
+    addEventListener('scroll', () => {
+      const now = performance.now(), v = (scrollY - lastY) / Math.max(8, now - lastAt); // px per ms
+      lastY = scrollY; lastAt = now;
+      if(!onScreen || !run) return;
+      wanted = Math.max(-16, Math.min(16, 1 + v * 9));
+      stir();
+    }, { passive: true });
+    reel.addEventListener('pointerenter', stir);
+
+    let flick = 0;
+    reel.addEventListener('pointerdown', (e) => { held = e.clientX; travelled = 0; flick = 0; if(run) run.pause(); });
     addEventListener('pointermove', (e) => {
       if(held === null) return;
       const d = e.clientX - held;
       held = e.clientX;
       travelled += Math.abs(d);
-      x += d;
-      speed = d * 60;
+      flick = flick * 0.6 - d * 0.6;
+      moveBy(d);
       if(travelled > 6) reel.classList.add('held');
     });
-    const letGo = () => { held = null; reel.classList.remove('held'); };
+    const letGo = () => {
+      if(held === null) return;
+      held = null;
+      reel.classList.remove('held');
+      if(run){ run.play(); pace = wanted = Math.max(-20, Math.min(20, flick)) || 1; stir(); }
+    };
     addEventListener('pointerup', letGo);
     addEventListener('pointercancel', letGo);
     reel.addEventListener('click', (e) => {
@@ -2824,22 +3011,10 @@
       setTimeout(() => { if(currentMovieViewKey === g.key && movieView.classList.contains('open')) openLightbox(g.key, f.id); }, 750);
     });
 
-    if('IntersectionObserver' in window) new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; }).observe(reel);
-    if(calmMotion.matches) return;
-    (function run(now = 0){
-      requestAnimationFrame(run);
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      const pull = scrollY - lastY;
-      lastY = scrollY;
-      if(!onScreen || document.hidden || movieView.classList.contains('open')) return;
-      if(held === null){
-        speed += ((reel.matches(':hover') ? -8 : -38) - speed) * Math.min(1, dt * 2.6);
-        x += speed * dt - pull * 0.55;
-      }
-      x = ((x % turn) - turn) % turn;
-      track.style.transform = `translate3d(${x}px,0,0)`;
-    })();
+    if('IntersectionObserver' in window) new IntersectionObserver(([en]) => {
+      onScreen = en.isIntersecting;
+      if(run && held === null) onScreen ? run.play() : run.pause();
+    }).observe(reel);
   }
 
   // Restores a shared ?movie=...&frame=... link on first load.
@@ -3776,6 +3951,34 @@
     history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
   }
 
+  // Blurring a full screen again for every frame of a scroll is the most
+  // expensive thing a laptop's graphics can be asked for. This does it once, on
+  // a copy the size of a stamp. Null when the picture may not be read.
+  function blurredOnce(img){
+    const w = 32, h = 18, canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    try{
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, w, h);
+      const px = ctx.getImageData(0, 0, w, h), d = px.data;
+      for(let pass = 0; pass < 4; pass++){
+        const s = d.slice(), step = pass % 2 ? w : 1, R = 2;
+        for(let y = 0; y < h; y++) for(let x = 0; x < w; x++) for(let c = 0; c < 3; c++){
+          let sum = 0;
+          for(let k = -R; k <= R; k++){
+            const xx = step === 1 ? Math.max(0, Math.min(w - 1, x + k)) : x;
+            const yy = step === 1 ? y : Math.max(0, Math.min(h - 1, y + k));
+            sum += s[(yy * w + xx) * 4 + c];
+          }
+          d[(y * w + x) * 4 + c] = sum / (2 * R + 1) * (pass === 3 ? 0.5 : 1);
+        }
+      }
+      ctx.putImageData(px, 0, 0);
+      return canvas.toDataURL('image/png');
+    } catch(err){ return null; }
+  }
+
   function openMovieView(groupKey){
     const groups = getMovieGroups();
     const g = groups.find(x => x.key === groupKey);
@@ -3792,7 +3995,8 @@
     selectedIds = new Set();
     mvBulkBar.classList.remove('show');
     g.framesList.forEach(f => risen.delete(f.id));
-    renderMovieView(g);
+    grid.querySelectorAll('.card.playing').forEach(card => { const p = cardPlayers.get(card); if(p) p.stop(); });
+    renderMovieView(g, true);
     dressMovieView(g);
     movieView.classList.add('open');
     updateUrlForState();
@@ -3801,12 +4005,17 @@
     const coverSrc = frameThumbSrc(g.cover);
     if(coverSrc){
       const bgImg = new Image();
-      bgImg.onload = () => {
+      bgImg.crossOrigin = 'anonymous';
+      const show = () => {
         if(currentMovieViewKey !== groupKey) return;
-        mvBackdrop.style.backgroundImage = `url("${coverSrc}")`;
+        const soft = blurredOnce(bgImg);
+        mvBackdrop.classList.toggle('baked', !!soft);
+        mvBackdrop.style.backgroundImage = `url("${soft || coverSrc}")`;
         mvBackdrop.classList.add('show');
       };
-      bgImg.src = coverSrc;
+      bgImg.onload = show;
+      bgImg.onerror = show;
+      setTimeout(() => { bgImg.src = coverSrc; }, 700); // behind everything, so it can wait for the opening to land
     }
 
     if(g.key in moodCache){
@@ -3819,7 +4028,7 @@
     }
   }
 
-  function renderMovieView(g){
+  function renderMovieView(g, opening = false){
     mvTitle.innerHTML = escapeHtml(g.title) + (g.year ? ` <span class="year mono">${escapeHtml(g.year)}</span>` : '');
     const chips = [
       g.director ? `<span class="tag-chip director">${escapeHtml(g.director)}</span>` : '',
@@ -3829,10 +4038,10 @@
     mvActors.textContent = g.actors.length ? `Starring ${g.actors.join(', ')}` : '';
     mvActors.style.display = g.actors.length ? 'block' : 'none';
 
-    renderMusicBar(g);
+    renderMusicBar(g, opening);
 
     mvGrid.innerHTML = '';
-    layRows(mvGrid, g.framesList.map(f => ({ frame: f })), ({ frame: f }, perRow) => {
+    layRows(mvGrid, g.framesList.map(f => ({ frame: f })), ({ frame: f }) => {
       const isCover = g.cover.id === f.id;
       const isSelected = selectedIds.has(f.id);
       const thumb = document.createElement('div');
@@ -3840,7 +4049,7 @@
       thumb.innerHTML = `
         ${isCover ? '<span class="mv-cover-badge">&#9733;</span>' : ''}
         ${selectMode ? `<div class="mv-thumb-check">${isSelected ? '&#10003;' : ''}</div>` : '<button class="mv-thumb-remove" aria-label="Remove this still">&times;</button>'}
-        <img ${pictureAttrs(f, perRow)} alt="${escapeHtml(g.title)}" loading="lazy"
+        <img ${pictureAttrs(f)} alt="${escapeHtml(g.title)}" loading="lazy"
              style="${framePlaceholder(f)}${frameRatio(f)}"
              onerror="this.style.display='none'; this.insertAdjacentHTML('afterend','<div class=&quot;broken&quot;>Frame unavailable</div>');">
       `;
@@ -3861,9 +4070,10 @@
           await removeStillFromMovieView(f.id);
         });
       }
+      keepSharp(thumb.querySelector('img'), f);
       rise(thumb, f.id);
       return thumb;
-    }, [1, 2]);
+    }, [1, 2], opening ? 2 : Infinity);
   }
 
   function updateBulkBar(){
@@ -3897,10 +4107,6 @@
       if(selectMode && mvGrid.getBoundingClientRect().top > innerHeight * 0.5) mvGrid.scrollIntoView({ behavior: 'smooth' });
     });
   });
-  movieView.addEventListener('scroll', () => {
-    const y = movieView.scrollTop;
-    if(!calmMotion.matches && y < innerHeight) mvHeroImg.style.transform = `translateY(${y * 0.32}px) scale(${1 + y * 0.00012})`;
-  }, { passive: true });
   mvRemoveMovie.addEventListener('click', async () => {
     if(!currentMovieViewKey) return;
     const groups = getMovieGroups();
@@ -4105,7 +4311,9 @@
   });
 
   // ---------- soundtrack (one main track per movie) ----------
-  function renderMusicBar(g){
+  let embedTimer = null;
+  function renderMusicBar(g, opening = false){
+    clearTimeout(embedTimer);
     const track = soundtracks[g.key];
     mvAudio.pause();
     mvAudio.removeAttribute('src');
@@ -4128,7 +4336,12 @@
         frame.title = 'Soundtrack';
         frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
         frame.allowFullscreen = true;
-        mvMusicEmbed.appendChild(frame);
+        // The player is a whole page of its own; loading it in the middle of the
+        // opening animation is what made that stutter. Its place is kept.
+        mvMusicEmbed.innerHTML = '<div></div>';
+        embedTimer = setTimeout(() => {
+          if(currentMovieViewKey === g.key && movieView.classList.contains('open')) mvMusicEmbed.replaceChildren(frame);
+        }, opening ? 1000 : 0);
       }
     } else {
       mvMusicTitle.textContent = session ? 'No soundtrack yet.' : 'No soundtrack.';
