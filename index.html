@@ -980,7 +980,8 @@
   .hero-stage canvas, .hero-slide{ position:absolute; inset:0; width:100%; height:100%; display:block; }
   .hero-slide{ object-fit:cover; object-position:50% 38%; opacity:0; transition:opacity 1.4s ease; }
   .hero-slide.first{ object-position:10% 38%; transform:scale(1.05); transition-duration:.5s; } /* exactly how the canvas starts, so the hand-over cannot be seen */
-  .hero-stage canvas{ opacity:0; transition:opacity .7s ease; }
+  .hero-stage canvas{ opacity:0; transition:opacity .4s ease; }
+  .hero{ touch-action:manipulation; -webkit-tap-highlight-color:transparent; } /* no waiting for a second tap */
   .hero-stage canvas.show{ opacity:1; }
   .hero-slide.show{ opacity:1; }
   .hero-stage::after{
@@ -2271,6 +2272,7 @@
     // All three leave at once. In a queue, the grid waited for the soundtracks,
     // which it does not even show.
     const coversReady = loadCovers();
+    if(!burnerSoon) burnerSoon = calmMotion.matches ? Promise.resolve(null) : makeBurner(document.getElementById('heroStage')).catch(() => null);
     const tracksReady = loadSoundtracks();
     const { data, error } = await sb.from('frames')
       .select(FRAME_COLUMNS)
@@ -2708,23 +2710,24 @@
   const BURN_VERT = `#version 300 es
   in vec2 p; out vec2 v;
   void main(){ v = vec2(p.x * .5 + .5, .5 - p.y * .5); gl_Position = vec4(p, 0., 1.); }`;
-  // Three small programs instead of one large one. FIELD draws the grain the
-  // burn eats along, once per burn; BURN only looks it up; STILL is all that
-  // runs the rest of the time.
+  // Four small programs instead of one large one. FIELD draws the grain the
+  // burn eats along, once and for good; BURN only looks it up; STILL is all
+  // that runs the rest of the time.
   const SHOT = `#version 300 es
   precision highp float;
   in vec2 v; out vec4 o;
-  uniform sampler2D A, B, G;
+  uniform sampler2D A, B, G, S;      // old picture, new one, grain, the new one's small copy
   uniform vec2 R, SA, SB, M, C, D;   // screen, picture sizes, pointer, burn centre, pan directions
   uniform vec3 T;                    // clock, age of A, age of B
-  uniform float P;                   // how far the burn has got
+  uniform vec3 P;                    // how far the front has got, how bright it is, sharpness of B
+  uniform vec2 O;                    // which part of the grain this burn runs through
   // Whole-number arithmetic: the usual sine trick comes out in visible squares
   // once a driver rearranges the sum inside it.
   float hash(vec2 p){
     uvec2 q = uvec2(ivec2(p)) * uvec2(1597334673u, 3812015801u);
     return float((q.x ^ q.y) * 1597334673u) / 4294967295.;
   }
-  vec3 shot(sampler2D tex, vec2 uv, vec2 size, float age, float dir){
+  vec2 place(sampler2D tex, vec2 uv, vec2 size, float age, float dir){
     float rs = R.x / R.y, rp = size.x / size.y;
     vec2 k = rs > rp ? vec2(1., rp / rs) : vec2(rs / rp, 1.);
     // A wide frame on a tall phone shows a third of itself, so the camera pans.
@@ -2732,13 +2735,18 @@
     vec2 q = (uv - .5) / (1.05 + .07 * age) * k + .5 + (1. - k) * (aim - .5);
     // A blurred copy of the frame stands in for its depth: the dark and the
     // light parts slide by different amounts, and a still picture gains air.
-    float depth = dot(textureLod(tex, q, 5.).rgb, vec3(.3, .59, .11));
-    q += M * (depth - .35) * .045;
-    return texture(tex, clamp(q, .001, .999)).rgb;
+    float blur = log2(float(textureSize(tex, 0).x) / 60.);
+    float depth = dot(textureLod(tex, q, blur).rgb, vec3(.3, .59, .11));
+    return clamp(q + M * (depth - .35) * .045, .001, .999);
+  }
+  vec3 fresh(vec2 uv){
+    vec2 q = place(B, uv, SB, T.z, D.y);
+    vec3 c = texture(B, q).rgb;
+    return P.z < 1. ? mix(texture(S, q).rgb, c, P.z) : c;
   }
   vec4 finish(vec3 c){ return vec4(c + (hash(v * R + fract(T.x) * 91.) - .5) * .05, 1.); }
   `;
-  const STILL_FRAG = SHOT + `void main(){ o = finish(shot(B, v, SB, T.z, D.y)); }`;
+  const STILL_FRAG = SHOT + `void main(){ o = finish(fresh(v)); }`;
   const FIELD_FRAG = SHOT + `
   float noise(vec2 p){
     vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
@@ -2746,25 +2754,28 @@
   }
   float fbm(vec2 p){ float s = 0., a = .5; for(int i = 0; i < 5; i++){ s += a * noise(p); p = mat2(.8, .6, -.6, .8) * p * 2.03 + 7.1; a *= .5; } return s; }
   void main(){
-    vec2 s = v * vec2(R.x / R.y, 1.) * 2.4 + C * 9.;
+    vec2 s = v * vec2(5.2, 2.925) + 4.;
     o = vec4(fbm(s + fbm(s * 1.7) * .9));
   }`;
   const BURN_FRAG = SHOT + `
   void main(){
     vec2 wide = vec2(R.x / R.y, 1.);
-    float grain = texture(G, vec2(v.x, 1. - v.y)).r;
+    float grain = texture(G, v * wide * 2.4 / vec2(5.2, 2.925) + O).r - .48;
     float far = distance(v * wide, C * wide) / length(wide);
-    float ahead = far * .8 + grain * .62 - (P * 1.62 - .14);     // below zero: already burnt through
+    // Below zero: already burnt through. Right under the finger there is no
+    // grain at all, so the flame is there on the very first frame.
+    float ahead = far + grain * .5 * smoothstep(0., .2, far) - P.x;
     float rim = exp(-pow(ahead / .022, 2.)), glow = exp(-pow(ahead / .085, 2.));
-    vec2 warp = v + (grain - .5) * glow * .09;
-    vec3 old = shot(A, warp, SA, T.y, D.x) * (1. - .8 * smoothstep(.13, .015, ahead));
-    vec3 c = mix(shot(B, warp, SB, T.z, D.y), old, smoothstep(-.012, .012, ahead));
-    float lit = smoothstep(0., .12, P) * smoothstep(1., .8, P);
-    c += (vec3(1., .30, .05) * glow * .75 + vec3(1., .86, .58) * rim * 1.1) * lit;
+    vec2 warp = v + grain * glow * .09;
+    vec3 old = SA.x > 0. ? texture(A, place(A, warp, SA, T.y, D.x)).rgb : texture(A, vec2(warp.x, 1. - warp.y)).rgb;
+    old *= 1. - .8 * smoothstep(.13, .015, ahead);
+    vec3 c = mix(fresh(warp), old, smoothstep(-.012, .012, ahead));
+    c += (vec3(1., .30, .05) * glow * .75 + vec3(1., .86, .58) * rim * 1.1) * P.y;
     o = finish(c);
   }`;
 
   const nextFrame = () => new Promise(r => requestAnimationFrame(r));
+  const pause = (ms) => new Promise(r => setTimeout(r, ms));
 
   // Everything slow in here is spread out: the programs are built in the
   // background, a picture is decoded off the page and handed over in strips.
@@ -2791,117 +2802,165 @@
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     for(const kind of [still, field, burn]){
-      while(background && !gl.getProgramParameter(kind.prog, background.COMPLETION_STATUS_KHR)) await new Promise(r => setTimeout(r, 40));
+      while(background && !gl.getProgramParameter(kind.prog, background.COMPLETION_STATUS_KHR)) await pause(30);
       if(!gl.getProgramParameter(kind.prog, gl.LINK_STATUS)) return null;
       gl.useProgram(kind.prog);
-      ['A', 'B', 'G', 'R', 'SA', 'SB', 'M', 'C', 'D', 'T', 'P'].forEach(n => { kind.at[n] = gl.getUniformLocation(kind.prog, n); });
-      ['A', 'B', 'G'].forEach((n, i) => gl.uniform1i(kind.at[n], i));
+      ['A', 'B', 'G', 'S', 'R', 'SA', 'SB', 'M', 'C', 'D', 'T', 'P', 'O'].forEach(n => { kind.at[n] = gl.getUniformLocation(kind.prog, n); });
+      ['A', 'B', 'G', 'S'].forEach((n, i) => gl.uniform1i(kind.at[n], i));
       await nextFrame();
     }
 
-    function emptyTexture(levels, format, w, h, filter){
+    const SPARE = gl.TEXTURE5; // where pictures are filled, out of the way of the ones being drawn
+    function emptyTexture(levels, format, w, h, filter, wrap = gl.CLAMP_TO_EDGE){
       const tex = gl.createTexture();
-      gl.activeTexture(gl.TEXTURE3); // out of the way of the ones being drawn
+      gl.activeTexture(SPARE);
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texStorage2D(gl.TEXTURE_2D, levels, format, w, h);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
       return tex;
+    }
+    function target(tex){
+      const buffer = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, buffer);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      return { tex, buffer };
     }
     const FW = 768, FH = 432;
     const fine = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float');
-    const grain = emptyTexture(1, fine ? gl.RGBA16F : gl.RGBA8, FW, FH, gl.LINEAR);
-    const fieldBuffer = gl.createFramebuffer();
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fieldBuffer);
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, grain, 0);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    const grain = target(emptyTexture(1, fine ? gl.RGBA16F : gl.RGBA8, FW, FH, gl.LINEAR, gl.MIRRORED_REPEAT));
 
-    const BURN_MS = 1900, LIFE_MS = 9500;
-    let a = null, b = null, started = -1e9, centre = [0.5, 0.5], flip = -1, last = 0, w = 0, h = 0;
+    const BURN_MS = 2200, LIFE_MS = 9500;
+    let a = null, b = null, w = 0, h = 0, shots = [], turn = 0;
+    let clock = 0, last = 0, spent = BURN_MS, reach = 1, centre = [0.5, 0.5], offset = [0, 0], flip = -1;
+    let quality = 1, took = 0, counted = 0;
     const aim = [0, 0], eye = [0, 0];
 
     // Told about its size rather than asking on every frame, which would make
     // the browser lay the page out each time.
-    const fit = (cw, ch) => {
-      const scale = Math.min(devicePixelRatio, 2, Math.sqrt(2.8e6 / (cw * ch))); // sharp, within what a laptop can draw at full speed
-      w = Math.round(cw * scale); h = Math.round(ch * scale);
-    };
-    fit(stage.clientWidth || innerWidth, stage.clientHeight || innerHeight);
+    let cw = stage.clientWidth || innerWidth, ch = stage.clientHeight || innerHeight;
     if('ResizeObserver' in window) new ResizeObserver(([en]) => {
-      const { width, height } = en.contentRect;
-      if(width && height) fit(width, height);
+      if(en.contentRect.width && en.contentRect.height){ cw = en.contentRect.width; ch = en.contentRect.height; }
     }).observe(stage);
-
-    function paint(kind, now, x){
-      const { at } = kind;
-      gl.useProgram(kind.prog);
-      gl.uniform2f(at.R, w, h);
-      gl.uniform2f(at.SA, a.w, a.h);
-      gl.uniform2f(at.SB, b.w, b.h);
-      gl.uniform2f(at.M, eye[0], eye[1]);
-      gl.uniform2f(at.C, centre[0], centre[1]);
-      gl.uniform2f(at.D, a.dir, b.dir);
-      gl.uniform3f(at.T, now / 1000 % 1000, Math.min(1, (now - a.born) / LIFE_MS), Math.min(1, (now - b.born) / LIFE_MS));
-      gl.uniform1f(at.P, x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    function fit(){
+      const scale = Math.min(devicePixelRatio, 2, Math.sqrt(2.8e6 / (cw * ch))) * quality; // sharp, within what a laptop can draw at full speed
+      const nw = Math.round(cw * scale), nh = Math.round(ch * scale);
+      if(nw === w && nh === h) return;
+      w = canvas.width = nw; h = canvas.height = nh;
+      shots.forEach(s => { gl.deleteTexture(s.tex); gl.deleteFramebuffer(s.buffer); });
+      if(a && !a.w) a = b;
+      shots = [0, 1].map(() => target(emptyTexture(1, gl.RGBA8, w, h, gl.LINEAR)));
     }
 
+    const bind = (unit, tex) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); };
+    function paint(kind, into, vw, vh){
+      const { at } = kind;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, into);
+      gl.viewport(0, 0, vw, vh);
+      gl.useProgram(kind.prog);
+      if(kind !== field){
+        const x = spent / BURN_MS;
+        bind(0, a.tex); bind(1, b.tex); bind(2, grain.tex); bind(3, b.soft || b.tex);
+        gl.uniform2f(at.SA, a.w, a.h);
+        gl.uniform2f(at.SB, b.w, b.h);
+        gl.uniform2f(at.M, eye[0], eye[1]);
+        gl.uniform2f(at.C, centre[0], centre[1]);
+        gl.uniform2f(at.D, a.dir, b.dir);
+        gl.uniform2f(at.O, offset[0], offset[1]);
+        gl.uniform3f(at.T, clock / 1000 % 1000, Math.min(1, (clock - a.born) / LIFE_MS), Math.min(1, (clock - b.born) / LIFE_MS));
+        // Off at full speed under the finger, slowing down a little on the way out.
+        const front = 1 - Math.pow(1 - x, 1.2);
+        const bright = Math.min(1, .55 + x * 8) * (1 - Math.pow(Math.max(0, (x - .75) / .25), 2));
+        gl.uniform3f(at.P, .012 + front * reach, bright, b.soft ? Math.min(1, (clock - b.sharpAt) / 380) : 1);
+      }
+      gl.uniform2f(at.R, w, h);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    const burning = () => spent < BURN_MS;
+    const free = (pic) => { if(pic && pic.tex && !pic.kept) gl.deleteTexture(pic.tex); };
+
+    paint(field, grain.buffer, FW, FH);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     stage.appendChild(canvas);
     return {
-      canvas, aim,
-      get ready(){ return !!b; },
-      async load(url){ // throws if the picture may not be read
+      canvas, aim, burning, free,
+      async load(url, hurry){ // throws if the picture may not be read
         const blob = await (await fetch(url, { mode: 'cors', credentials: 'omit' })).blob();
         const bits = await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
         const { width, height } = bits;
-        const tex = emptyTexture(6, gl.RGBA8, width, height, gl.LINEAR_MIPMAP_LINEAR);
+        const levels = Math.floor(Math.log2(Math.max(width, height))) + 1;
+        const tex = emptyTexture(Math.min(6, levels), gl.RGBA8, width, height, gl.LINEAR_MIPMAP_LINEAR);
         const STRIP = 120;
         for(let y = 0; y < height; y += STRIP){
-          const rows = Math.min(STRIP, height - y);
-          gl.activeTexture(gl.TEXTURE3);
+          while(burning() && !hurry()) await pause(60); // the flame has the machine to itself
+          await nextFrame();
+          gl.activeTexture(SPARE);
           gl.bindTexture(gl.TEXTURE_2D, tex);
           gl.pixelStorei(gl.UNPACK_SKIP_ROWS, y);
-          gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, width, rows, gl.RGBA, gl.UNSIGNED_BYTE, bits);
+          gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, width, Math.min(STRIP, height - y), gl.RGBA, gl.UNSIGNED_BYTE, bits);
           gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0);
-          await nextFrame();
         }
-        gl.activeTexture(gl.TEXTURE3);
+        await nextFrame();
+        gl.activeTexture(SPARE);
         gl.bindTexture(gl.TEXTURE_2D, tex);
         gl.generateMipmap(gl.TEXTURE_2D);
         bits.close();
-        await nextFrame();
-        return { tex, w: width, h: height };
+        return tex;
       },
-      show(shot, from){
-        const first = !b;
-        if(a && a !== b) gl.deleteTexture(a.tex);
-        a = b;
-        flip = -flip;
-        b = { ...shot, born: performance.now(), dir: flip };
-        if(first){ a = b; return; }
-        started = performance.now();
+      // pic: { tex, w, h, kept }. The flame starts on this very frame, even in
+      // the middle of another one: what is on the screen then becomes the old picture.
+      show(pic, from){
+        if(!burning()) fit();
+        const next = { ...pic, born: clock, dir: flip = -flip };
+        if(!b){
+          a = b = next;
+          paint(burn, shots[0].buffer, w, h); // the first run of a program is a slow one; here nobody sees it
+          paint(burn, null, w, h);
+          paint(still, null, w, h);
+          return;
+        }
+        if(burning()){
+          turn = 1 - turn;
+          paint(burn, shots[turn].buffer, w, h);
+          free(a); free(b);
+          a = { tex: shots[turn].tex, w: 0, h: 0, born: clock, dir: 1, kept: true };
+        } else {
+          if(a !== b) free(a);
+          a = b;
+          if(a.soft) a.soft = null;
+        }
+        b = next;
         centre = from;
-        gl.bindFramebuffer(gl.FRAMEBUFFER, fieldBuffer);
-        gl.viewport(0, 0, FW, FH);
-        paint(field, started, 0);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-        gl.viewport(0, 0, canvas.width, canvas.height);
+        offset = [Math.random() * 2, Math.random() * 2];
+        // Timed to the farthest corner, so a burn from the middle is not over
+        // halfway and then waiting.
+        const rw = w / h, d = (x, y) => Math.hypot((x - from[0]) * rw, y - from[1]) / Math.hypot(rw, 1);
+        reach = Math.max(d(0, 0), d(1, 0), d(0, 1), d(1, 1)) + .26;
+        spent = 0;
+        took = counted = 0;
       },
+      // The full picture has arrived for the small copy being shown.
+      sharpen(tex){ b = { ...b, tex, kept: false, soft: b.tex, sharpAt: clock }; },
       draw(now){
         if(!b) return;
-        if(canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
-        // Without a pointer the view sways a little by itself.
-        const sway = canHover ? 0.25 : 0.8;
-        const ease = 1 - Math.exp(-Math.min(100, now - last) / 260); // the same pace at 60 and at 120 frames a second
+        // The clock never jumps: after a late frame the flame carries on from
+        // where it was instead of leaping ahead.
+        const real = now - last, dt = Math.max(0, Math.min(34, real));
         last = now;
-        eye[0] += (aim[0] + Math.sin(now / 2600) * sway - eye[0]) * ease;
-        eye[1] += (aim[1] + Math.cos(now / 3300) * sway * 0.5 - eye[1]) * ease;
-        const x = Math.max(0, Math.min(1, (now - started) / BURN_MS));
-        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, a.tex);
-        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, b.tex);
-        gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, x < 1 ? grain : null);
-        paint(x < 1 ? burn : still, now, x);
+        clock += dt;
+        if(burning()){
+          spent = Math.min(BURN_MS, spent + dt);
+          if(real < 200 && real > 0){ took += real; counted++; }
+          if(!burning() && counted > 20 && took / counted > 20 && quality > .5) quality *= .8; // a slow phone: fewer points, more frames
+        }
+        if(!burning()) fit();
+        // Without a pointer the view sways a little by itself.
+        const sway = canHover ? 0.25 : 0.8, ease = 1 - Math.exp(-dt / 260); // the same pace at 60 and at 120 frames a second
+        eye[0] += (aim[0] + Math.sin(clock / 2600) * sway - eye[0]) * ease;
+        eye[1] += (aim[1] + Math.cos(clock / 3300) * sway * 0.5 - eye[1]) * ease;
+        paint(burning() ? burn : still, null, w, h);
       }
     };
   }
@@ -2918,6 +2977,7 @@
   // Different films on every visit. One picture is fetched at a time, and only
   // while the masthead is on screen.
   let heroStarted = false;
+  let burnerSoon = null;
   function startHero(){
     const hero = document.getElementById('hero');
     const stage = document.getElementById('heroStage');
@@ -2932,26 +2992,95 @@
 
     const HOLD_MS = 7000;
     let burner = null;
-    let n = 0, on = null, slide = null, onScreen = true, ready = null, timer = null;
+    let n = 0, on = null, slide = null, onScreen = true, timer = null;
     const busy = () => !onScreen || document.hidden || movieView.classList.contains('open');
+    const nextFilm = () => films[n++ % films.length];
 
-    function fetchNext(){
-      const g = films[n++ % films.length];
-      const url = frameImgSrc(g.cover);
-      ready = (async () => {
-        if(burner){
-          try{ return { g, shot: await burner.load(url) }; }
-          catch(err){ if(burner){ burner.canvas.remove(); burner = null; } }
-        }
-        const img = new Image();
-        if(!calmMotion.matches) img.crossOrigin = 'anonymous'; // the same copy then serves the canvas
-        img.src = url;
-        try{ await img.decode(); } catch(err){ return null; }
-        return { g, img };
-      })();
-      return ready;
+    // ----- what is ready to burn in
+    // The next two films wait on the graphics card in full, and every film in a
+    // small copy. So there is always something to light the moment it is asked for.
+    const small = new Map(), ready = [];
+    let loading = null, owed = null, wish = null, stocking = false;
+    async function stock(){
+      if(stocking || !burner) return;
+      stocking = true;
+      const hurry = () => !!(loading && loading.now);
+      while(burner && !busy()){
+        const thin = [...films.slice(n % films.length), ...films].find(g => !small.has(g.key));
+        const few = [0, 1, 2].some(i => !small.has(films[(n + i) % films.length].key));
+        if(!owed && (burner.burning() || moving())){ await pause(120); continue; }
+        if(owed || (!few && ready.length < 2 && films.length > 2)){
+          const g = owed || nextFilm();
+          loading = { g, now: !!owed };
+          owed = null;
+          const tex = await burner.load(frameImgSrc(g.cover), hurry).catch(() => null);
+          const wanted = loading.now;
+          loading = null;
+          if(!burner) break;
+          if(wanted){ if(tex) on === g ? burner.sharpen(tex) : burner.free({ tex }); }
+          else if(tex) ready.push({ g, tex });
+        } else if(thin){
+          small.set(thin.key, await burner.load(frameThumbSrc(thin.cover), () => true).catch(() => null));
+        } else break;
+        if(wish){ const from = wish; wish = null; change(from); }
+      }
+      stocking = false;
     }
 
+    function change(from){
+      if(films.length < 2) return;
+      clearTimeout(timer);
+      if(!burner){
+        // Still being built: it will be the first thing it does. Without one,
+        // the pictures cross-fade.
+        if(coming){ wish = from; return; }
+        return fade();
+      }
+      let next = ready.shift();
+      if(!next){
+        const g = loading && !loading.now ? loading.g : nextFilm();
+        const tex = small.get(g.key);
+        if(!tex){ if(!loading || g !== loading.g) n--; wish = from; stock(); return; }
+        if(loading && g === loading.g) loading.now = true; else owed = g;
+        next = { g, tex, kept: true };
+      } else owed = null;
+      const { cover } = next.g;
+      burner.show({ tex: next.tex, kept: next.kept, w: cover.width, h: cover.height }, from);
+      announce(next.g);
+      stock();
+    }
+
+    function announce(g){
+      const first = !on;
+      on = g;
+      heroGlow = g.cover;
+      caption.classList.remove('show');
+      // The words and the colour of the page follow once the flame has passed.
+      setTimeout(() => {
+        if(on !== g) return;
+        caption.innerHTML = `<b>${escapeHtml(g.title)}${g.year ? ` (${escapeHtml(g.year)})` : ''}</b>` +
+          (g.director ? `<br><span>${escapeHtml(g.director)}</span>` : '') + '<i></i>';
+        caption.onclick = () => openFilmFrom(null, g.key);
+        caption.classList.add('show');
+      }, 550);
+      setTimeout(() => { if(on === g && heroInView) setGlow(heroGlow); }, first ? 0 : 1900);
+      clearTimeout(timer);
+      if(!calmMotion.matches && films.length > 1) timer = setTimeout(tick, HOLD_MS + 550);
+    }
+    function tick(){
+      if(busy() || moving()) timer = setTimeout(tick, 1000);
+      else change([0.15 + Math.random() * 0.7, 0.2 + Math.random() * 0.6]);
+      stock();
+    }
+
+    // ----- ordinary pictures: the very first one, and all of them without a canvas
+    async function picture(g){
+      const img = new Image();
+      if(!calmMotion.matches) img.crossOrigin = 'anonymous'; // the same copy then serves the canvas
+      img.src = frameImgSrc(g.cover);
+      await img.decode();
+      return { g, img };
+    }
     function crossfade(img){
       const old = slide;
       slide = img;
@@ -2963,66 +3092,58 @@
       img.classList.add('show');
       if(old) setTimeout(() => old.remove(), 1600);
     }
+    let spare = null;
+    async function fade(){
+      const next = await (spare || picture(nextFilm())).catch(() => null);
+      spare = null;
+      if(!next){ timer = setTimeout(tick, 3000); return; }
+      crossfade(next.img);
+      announce(next.g);
+      if(!coming && !calmMotion.matches && films.length > 1) setTimeout(() => { spare = spare || picture(nextFilm()); spare.catch(() => {}); }, 1700);
+    }
 
-    // The first picture is an ordinary one, there at once. The canvas gets ready
-    // behind it and takes over without a seam.
+    // The first picture is an ordinary one, there at once. The canvas, begun
+    // before any of the pictures were known, takes over from it without a seam.
+    let coming = burnerSoon;
     async function takeOver(){
-      const made = await makeBurner(stage).catch(() => null);
-      if(!made) return;
+      const made = await coming;
+      if(!made){ coming = null; return; }
+      const first = !on, g = on || nextFilm(), { cover } = g;
       try{
-        let g, shot;
-        do { g = on; shot = await made.load(frameImgSrc(g.cover)); } while(on !== g); // someone may have clicked on meanwhile
+        const tex = await made.load(frameImgSrc(cover), () => true);
+        made.show({ tex, w: cover.width, h: cover.height });
+        burner = made;
+        if(first) announce(g);
         made.canvas.addEventListener('webglcontextlost', () => {
           made.canvas.remove();
-          if(burner === made){ burner = null; ready = null; advance(); }
+          if(burner === made){ burner = null; fade(); }
         });
-        made.show(shot);
-        burner = made;
-        made.draw(performance.now());
         await nextFrame();
         made.canvas.classList.add('show');
         const under = slide;
         slide = null;
-        setTimeout(() => { if(under) under.remove(); }, 900);
-      } catch(err){ made.canvas.remove(); burner = null; }
+        setTimeout(() => { if(under) under.remove(); }, 700);
+      } catch(err){ made.canvas.remove(); }
+      coming = null;
+      const from = wish;
+      if(from && !burner){ wish = null; fade(); }
+      stock();
     }
 
-    async function advance(from){
-      clearTimeout(timer);
-      const next = await (ready || fetchNext());
-      ready = null;
-      if(!next){ timer = setTimeout(tick, 3000); return; }
-      const { g, img, shot } = next;
-      const first = !on;
-      on = g;
-      if(burner && shot) burner.show(shot, from || [Math.random(), Math.random() < 0.5 ? 0 : 1]);
-      else if(img) crossfade(img);
-      heroGlow = g.cover;
-      if(heroInView) setGlow(heroGlow);
-      caption.classList.remove('show');
-      setTimeout(() => {
-        caption.innerHTML = `<b>${escapeHtml(g.title)}${g.year ? ` (${escapeHtml(g.year)})` : ''}</b>` +
-          (g.director ? `<br><span>${escapeHtml(g.director)}</span>` : '') + '<i></i>';
-        caption.onclick = () => openFilmFrom(null, g.key);
-        caption.classList.add('show');
-      }, 550);
-      if(calmMotion.matches || films.length < 2) return;
-      timer = setTimeout(tick, HOLD_MS + 550);
-      const prepare = () => { if(!ready && !busy()) fetchNext(); };
-      if(first) setTimeout(() => takeOver().then(() => setTimeout(prepare, 600)), 700);
-      else setTimeout(prepare, 2500);
-    }
-    function tick(){ if(busy() || moving()) timer = setTimeout(tick, 1000); else advance(); }
-
-    // A click on the picture lights the next one from that very spot.
-    let resting = true;
-    hero.addEventListener('click', async (e) => {
-      if(e.target.closest('button, a, input, form') || !resting || films.length < 2) return;
-      resting = false;
+    // A press on the picture lights the next one from that very spot: with a
+    // mouse as the button goes down, with a finger as it lifts, since until then
+    // it may be the start of a scroll.
+    let pressed = false;
+    const strike = (e) => {
+      if(e.target.closest('button, a, input, form')) return;
       const box = stage.getBoundingClientRect();
-      await advance([(e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height]);
-      setTimeout(() => { resting = true; }, 900);
+      change([(e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height]);
+    };
+    hero.addEventListener('pointerdown', (e) => {
+      pressed = e.pointerType === 'mouse' && e.button === 0;
+      if(pressed) strike(e);
     });
+    hero.addEventListener('click', (e) => { if(!pressed) strike(e); pressed = false; });
     if(canHover) hero.addEventListener('pointermove', (e) => {
       if(!burner) return;
       burner.aim[0] = (e.clientX / innerWidth - 0.5) * 2.4;
@@ -3042,7 +3163,7 @@
       if(!burner || busy()) return;
       burner.draw(now || performance.now());
     })();
-    advance([0.5, 0.45]);
+    fade().then(takeOver);
   }
 
   // ---------- the reel ----------
